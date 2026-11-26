@@ -1,0 +1,840 @@
+/* ========================================
+   CLICKBOOK — CATÁLOGO DE OBRAS
+   ======================================== */
+
+/* APRESENTAÇÃO */
+
+.obras-hero {
+    padding: 55px 0 20px;
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(217, 155, 89, 0.12),
+            transparent 30%
+        ),
+        var(--fundo);
+}
+
+.obras-hero > .container {
+    display: block;
+}
+
+.obras-hero-conteudo {
+    max-width: 760px;
+}
+
+.obras-hero h1 {
+    max-width: 760px;
+    margin: 12px 0 18px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.obras-hero h1 span {
+    color: var(--primaria);
+    font-style: italic;
+}
+
+.obras-hero p {
+    max-width: 650px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* CATÁLOGO */
+
+.catalogo.secao {
+    padding: 45px 0 100px;
+}
+
+.catalogo-cabecalho {
+    margin-bottom: 25px;
+}
+
+.catalogo-cabecalho h2 {
+    margin-bottom: 8px;
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+}
+
+.catalogo-cabecalho p {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+/* CONTADOR */
+
+#contagem-obras {
+    color: var(--primaria);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* FERRAMENTAS DE PESQUISA E FILTROS */
+
+.catalogo-pesquisa,
+.catalogo-filtros {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.catalogo-pesquisa {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.catalogo-pesquisa label {
+    display: none;
+}
+
+/* Campo de pesquisa */
+
+.campo-pesquisa {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.campo-pesquisa::before {
+    content: "⌕";
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    color: var(--primaria);
+    font-size: 25px;
+    line-height: 1;
+    transform: translateY(-55%);
+    pointer-events: none;
+}
+
+#pesquisa-obras {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 48px 14px 48px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    outline: none;
+    background: var(--superficie);
+    color: var(--texto);
+    font-family: var(--fonte-principal);
+    font-size: 13px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#pesquisa-obras:focus {
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px rgba(49, 91, 73, 0.08);
+}
+
+#pesquisa-obras::placeholder {
+    color: #898980;
+}
+
+/* Botão limpar pesquisa */
+
+#limpar-pesquisa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    margin-left: -48px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: 18px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+#limpar-pesquisa:hover {
+    background: var(--primaria-clara);
+    color: var(--primaria);
+}
+
+/* FILTROS */
+
+.catalogo-filtros {
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filtro-grupo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 180px;
+}
+
+.filtro-grupo label {
+    color: var(--texto-suave);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.filtro-grupo select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 38px 10px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    outline: none;
+    background: var(--superficie);
+    color: var(--texto);
+    font-family: var(--fonte-principal);
+    font-size: 12px;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.filtro-grupo select:hover {
+    border-color: #b9cbbd;
+}
+
+.filtro-grupo select:focus {
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px rgba(49, 91, 73, 0.08);
+}
+
+/* Botão limpar filtros */
+
+.botao-filtros {
+    align-self: flex-end;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+    color: var(--primaria);
+    font-family: var(--fonte-principal);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.botao-filtros:hover {
+    border-color: #c7d5c8;
+    background: var(--primaria-clara);
+}
+
+/* RESULTADOS */
+
+.catalogo-resultados {
+    min-width: 0;
+}
+
+#resumo-resultados {
+    margin-bottom: 20px;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* GRADE DE OBRAS */
+
+#lista-obras.obras-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+    min-width: 0;
+}
+
+#lista-obras .obra-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#lista-obras .obra-card-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+#lista-obras .obra-card-capa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 100%;
+    height: 245px;
+    padding: 16px;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(255, 255, 255, 0.7),
+            transparent 70%
+        ),
+        var(--primaria-clara);
+}
+
+#lista-obras .obra-card-capa img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+#lista-obras .obra-card-capa .obra-capa-sem-imagem {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: min(150px, 85%);
+    min-height: 190px;
+    margin: 0;
+    padding: 16px;
+    border-left: 5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 3px 7px 7px 3px;
+    background: var(--primaria);
+    color: white;
+    text-align: center;
+    overflow-wrap: anywhere;
+    box-shadow: 8px 12px 20px rgba(25, 39, 29, 0.16);
+}
+
+#lista-obras .obra-capa-sem-imagem span:first-child {
+    font-size: 24px;
+}
+
+#lista-obras .obra-capa-sem-imagem span:last-child {
+    font-family: var(--fonte-titulo);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#lista-obras .obra-card-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 18px;
+}
+
+#lista-obras .obra-card-categoria {
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: var(--primaria-clara);
+    color: var(--primaria-escura);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#lista-obras .obra-card-titulo {
+    width: 100%;
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#lista-obras .obra-card-autor {
+    width: 100%;
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#lista-obras .obra-card-temas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 3px;
+}
+
+#lista-obras .obra-card-tema {
+    display: inline-block;
+    max-width: 100%;
+    padding: 6px 9px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    background: var(--superficie);
+    color: var(--primaria-escura);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* HOVER DOS CARDS */
+
+@media (hover: hover) {
+    #lista-obras .obra-card:hover {
+        transform: translateY(-4px);
+        border-color: #c7d5c8;
+        box-shadow: var(--sombra);
+    }
+
+    #lista-obras .obra-card:hover .obra-card-capa img {
+        transform: scale(1.035);
+    }
+}
+
+/* PAGINAÇÃO */
+
+.obras-paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.obras-paginacao button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+    color: var(--texto);
+    font-family: var(--fonte-principal);
+    font-size: 12px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.obras-paginacao button:hover,
+.obras-paginacao button.ativo {
+    border-color: var(--primaria);
+    background: var(--primaria);
+    color: white;
+}
+
+.obras-paginacao button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* CATÁLOGO VAZIO */
+
+#catalogo-vazio {
+    grid-column: 1 / -1;
+    padding: 55px 25px;
+    border: 1px dashed var(--borda);
+    border-radius: var(--raio-grande);
+    background: var(--superficie);
+    text-align: center;
+}
+
+#catalogo-vazio h2 {
+    margin-bottom: 12px;
+    font-family: var(--fonte-titulo);
+    font-size: 26px;
+}
+
+#catalogo-vazio p {
+    max-width: 420px;
+    margin: 0 auto 22px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#ver-todas-obras {
+    min-height: 42px;
+    padding: 10px 18px;
+    border: 1px solid var(--primaria);
+    border-radius: var(--raio-medio);
+    background: var(--primaria);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#ver-todas-obras:hover {
+    background: var(--primaria-escura);
+}
+
+/* CONVITE PARA A ESTANTE */
+
+.convite-estante {
+    margin-top: 20px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+    #lista-obras.obras-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    #lista-obras .obra-card-capa {
+        height: 220px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 760px) {
+    .obras-hero {
+        padding: 42px 0 20px;
+    }
+
+    .catalogo.secao {
+        padding: 35px 0 70px;
+    }
+
+    .catalogo-cabecalho h2 {
+        font-size: 25px;
+    }
+
+    .catalogo-pesquisa {
+        margin-bottom: 13px;
+    }
+
+    .catalogo-filtros {
+        gap: 10px;
+    }
+
+    .filtro-grupo {
+        min-width: calc(50% - 5px);
+    }
+
+    .botao-filtros {
+        width: 100%;
+        align-self: stretch;
+    }
+
+    #lista-obras.obras-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    #lista-obras .obra-card-capa {
+        height: 175px;
+        padding: 10px;
+    }
+
+    #lista-obras .obra-card-conteudo {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    #lista-obras .obra-card-titulo {
+        font-size: 15px;
+    }
+
+    #lista-obras .obra-card-temas {
+        gap: 5px;
+    }
+
+    #lista-obras .obra-card-tema {
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    #catalogo-vazio {
+        padding: 38px 18px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 420px) {
+    .obras-hero h1 {
+        font-size: 37px;
+    }
+
+    .obras-hero p {
+        font-size: 13px;
+    }
+
+    .catalogo-filtros {
+        flex-direction: column;
+    }
+
+    .filtro-grupo {
+        width: 100%;
+    }
+
+    #lista-obras.obras-grid {
+        gap: 10px;
+    }
+
+    #lista-obras .obra-card-capa {
+        height: 145px;
+    }
+
+    #lista-obras .obra-card-conteudo {
+        padding: 9px;
+    }
+
+    #lista-obras .obra-card-titulo {
+        font-size: 13px;
+    }
+
+    #lista-obras .obra-card-autor {
+        font-size: 11px;
+    }
+
+    #lista-obras .obra-card-categoria {
+        font-size: 8px;
+    }
+
+    #lista-obras .obra-card-tema {
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    #lista-obras .obra-card,
+    #lista-obras .obra-card-capa img,
+    #limpar-pesquisa,
+    .botao-filtros,
+    .obras-paginacao button {
+        transition: none;
+    }
+}
+/* =========================================
+   EASTER EGG — BIBLIOTECA OCULTA
+========================================= */
+
+.biblioteca-secreta {
+    position: relative;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 65px 35px;
+    overflow: hidden;
+    text-align: center;
+    color: #faf8f4;
+    background:
+        radial-gradient(circle at 50% 35%, #456c55 0%, transparent 45%),
+        linear-gradient(145deg, #172f25, #234535 60%, #14291f);
+    border: 1px solid rgba(217, 155, 89, .45);
+    border-radius: 24px;
+    box-shadow: 0 20px 55px rgba(35, 69, 53, .2);
+    animation: bibliotecaEntrada .8s ease both;
+}
+
+.biblioteca-secreta::before,
+.biblioteca-secreta::after {
+    content: "✦";
+    position: absolute;
+    color: #d99b59;
+    font-size: 25px;
+    opacity: .65;
+}
+
+.biblioteca-secreta::before {
+    top: 25px;
+    left: 30px;
+}
+
+.biblioteca-secreta::after {
+    right: 30px;
+    bottom: 25px;
+}
+
+.biblioteca-secreta-brilho {
+    position: absolute;
+    top: 15px;
+    right: 50%;
+    color: #d99b59;
+    font-size: 35px;
+    animation: bibliotecaBrilho 2s ease-in-out infinite;
+}
+
+.biblioteca-secreta-etiqueta {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #e5b77e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.biblioteca-secreta h2 {
+    margin-bottom: 18px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 5vw, 43px);
+    color: #fffaf0;
+}
+
+.biblioteca-secreta-frase {
+    max-width: 490px;
+    margin: 0 auto;
+    color: #d8e2d9;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.biblioteca-secreta-livro {
+    display: grid;
+    place-items: center;
+    width: 105px;
+    height: 125px;
+    margin: 35px auto 25px;
+    color: #f2c58e;
+    font-size: 55px;
+    background: linear-gradient(145deg, #45694f, #1c3829);
+    border: 1px solid rgba(217, 155, 89, .7);
+    border-radius: 8px 15px 15px 8px;
+    box-shadow: 10px 12px 25px rgba(0, 0, 0, .25);
+    transform: rotate(-5deg);
+    animation: bibliotecaFlutuar 3s ease-in-out infinite;
+}
+
+.biblioteca-secreta h3 {
+    margin-bottom: 12px;
+    color: #e9bd87;
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+}
+
+.biblioteca-secreta > p:not(.biblioteca-secreta-frase) {
+    max-width: 440px;
+    margin: 0 auto;
+    color: #d1ddd3;
+    line-height: 1.8;
+}
+
+.biblioteca-secreta-botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 14px 23px;
+    color: #234535;
+    font-size: 14px;
+    font-weight: 700;
+    background: #e5b77e;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.biblioteca-secreta-botao:hover {
+    background: #f5d3a5;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+}
+
+.biblioteca-secreta-botao span {
+    font-size: 19px;
+}
+
+.biblioteca-secreta-codigo {
+    display: block;
+    margin-top: 35px;
+    color: rgba(255, 255, 255, .4);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@keyframes bibliotecaEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes bibliotecaBrilho {
+    0%, 100% {
+        opacity: .45;
+        transform: scale(.8) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(25deg);
+    }
+}
+
+@keyframes bibliotecaFlutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(2deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .biblioteca-secreta {
+        padding: 60px 22px 45px;
+    }
+
+    .biblioteca-secreta-frase {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .biblioteca-secreta,
+    .biblioteca-secreta-brilho,
+    .biblioteca-secreta-livro {
+        animation: none;
+    }
+}

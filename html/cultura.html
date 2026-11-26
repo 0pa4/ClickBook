@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cultura & Memória | ClickBook</title>
+
+    <meta
+        name="description"
+        content="Explore a diversidade cultural brasileira, suas tradições, memórias e expressões literárias."
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/cultura.css">
+    <link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/cultura.js" defer></script>
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+<nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+    <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+</nav>
+            <div class="cabecalho-acoes">
+                <a href="estante.html" class="botao-estante">
+                    Minha estante
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="navegacao-mobile"
+                >
+                    ☰
+                </button>
+            </div>
+
+        </div>
+
+      <nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+</nav>
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="container secao cultura-hero">
+
+            <div class="cultura-hero-conteudo">
+                <span class="sobretitulo">Nossa história, nossas vozes</span>
+
+                <h1>Uma cultura feita de <span>muitas histórias.</span></h1>
+
+                <p>
+                    Conheça as tradições, os saberes, as memórias e as
+                    expressões culturais que formam o Brasil. Cada história
+                    preservada ajuda a compreender quem somos.
+                </p>
+
+                <a href="#explorar-culturas" class="botao botao-principal">
+                    Explorar culturas
+                </a>
+            </div>
+
+            <div class="cultura-hero-ilustracao" aria-hidden="true">
+                <div class="cultura-forma forma-um"></div>
+                <div class="cultura-forma forma-dois"></div>
+                <div class="cultura-forma forma-tres"></div>
+                <span class="cultura-hero-simbolo">✺</span>
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUÇÃO -->
+        <section class="container secao cultura-introducao">
+
+            <div class="cultura-introducao-titulo">
+                <span class="sobretitulo">Cultura é memória viva</span>
+                <h2>Histórias que não podem ser esquecidas.</h2>
+            </div>
+
+            <div class="cultura-introducao-texto">
+                <p>
+                    A cultura brasileira foi construída por diferentes povos,
+                    comunidades e gerações. Suas manifestações aparecem na
+                    literatura, na música, nas festas, nas línguas, nas
+                    tradições e nos conhecimentos transmitidos ao longo do tempo.
+                </p>
+
+                <p>
+                    O ClickBook busca dar visibilidade a essas expressões,
+                    valorizando diferentes perspectivas e reconhecendo a
+                    importância de preservar a memória cultural.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIAS CULTURAIS -->
+        <section
+            class="container secao explorar-culturas"
+            id="explorar-culturas"
+        >
+
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="sobretitulo">Explore diferentes universos</span>
+                    <h2>Conheça nossas culturas</h2>
+                    <p>
+                        Escolha um tema e descubra histórias, tradições e saberes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="culturas-grid">
+
+                <a
+                    href="#literatura-indigena"
+                    class="cultura-card"
+                    data-categoria="indigena"
+                >
+                    <div class="cultura-card-icone" aria-hidden="true">
+                        <span>🌿</span>
+                    </div>
+
+                    <div class="cultura-card-conteudo">
+                        <span class="cultura-card-categoria">Povos originários</span>
+                        <h3>Literatura indígena</h3>
+
+                        <p>
+                            Conhecimentos ancestrais, narrativas, línguas e
+                            perspectivas dos povos indígenas.
+                        </p>
+
+                        <span class="cultura-card-link">Explorar tema →</span>
+                    </div>
+                </a>
+
+
+                <a
+                    href="#cultura-popular"
+                    class="cultura-card"
+                    data-categoria="popular"
+                >
+                    <div class="cultura-card-icone" aria-hidden="true">
+                        <span>🎭</span>
+                    </div>
+
+                    <div class="cultura-card-conteudo">
+                        <span class="cultura-card-categoria">Tradições brasileiras</span>
+                        <h3>Cultura popular</h3>
+
+                        <p>
+                            Festas, cantigas, danças, narrativas e manifestações
+                            transmitidas entre gerações.
+                        </p>
+
+                        <span class="cultura-card-link">Explorar tema →</span>
+                    </div>
+                </a>
+
+
+                <a
+                    href="#literatura-negra"
+                    class="cultura-card"
+                    data-categoria="negra"
+                >
+                    <div class="cultura-card-icone" aria-hidden="true">
+                        <span>✊🏿</span>
+                    </div>
+
+                    <div class="cultura-card-conteudo">
+                        <span class="cultura-card-categoria">Ancestralidade e resistência</span>
+                        <h3>Cultura afro-brasileira</h3>
+
+                        <p>
+                            Memórias, contribuições, expressões culturais e
+                            histórias de resistência da população negra.
+                        </p>
+
+                        <span class="cultura-card-link">Explorar tema →</span>
+                    </div>
+                </a>
+
+
+                <a
+                    href="#literatura-periferica"
+                    class="cultura-card"
+                    data-categoria="periferica"
+                >
+                    <div class="cultura-card-icone" aria-hidden="true">
+                        <span>🏙️</span>
+                    </div>
+
+                    <div class="cultura-card-conteudo">
+                        <span class="cultura-card-categoria">Vozes das comunidades</span>
+                        <h3>Cultura periférica</h3>
+
+                        <p>
+                            Histórias urbanas, experiências comunitárias,
+                            identidade e produção artística das periferias.
+                        </p>
+
+                        <span class="cultura-card-link">Explorar tema →</span>
+                    </div>
+                </a>
+
+
+                <a
+                    href="#memoria-brasileira"
+                    class="cultura-card"
+                    data-categoria="memoria"
+                >
+                    <div class="cultura-card-icone" aria-hidden="true">
+                        <span>📜</span>
+                    </div>
+
+                    <div class="cultura-card-conteudo">
+                        <span class="cultura-card-categoria">Passado e presente</span>
+                        <h3>Memória brasileira</h3>
+
+                        <p>
+                            Registros, relatos e obras que ajudam a compreender
+                            diferentes momentos da história do Brasil.
+                        </p>
+
+                        <span class="cultura-card-link">Explorar tema →</span>
+                    </div>
+                </a>
+
+
+                <a
+                    href="#cultura-regional"
+                    class="cultura-card"
+                    data-categoria="regional"
+                >
+                    <div class="cultura-card-icone" aria-hidden="true">
+                        <span>🪗</span>
+                    </div>
+
+                    <div class="cultura-card-conteudo">
+                        <span class="cultura-card-categoria">Identidades regionais</span>
+                        <h3>Culturas regionais</h3>
+
+                        <p>
+                            Costumes, expressões artísticas, histórias e
+                            particularidades das diferentes regiões brasileiras.
+                        </p>
+
+                        <span class="cultura-card-link">Explorar tema →</span>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- LITERATURA INDÍGENA -->
+        <section
+            class="container secao cultura-tema"
+            id="literatura-indigena"
+        >
+
+            <div class="cultura-tema-conteudo">
+                <span class="sobretitulo">Povos originários</span>
+
+                <h2>Literatura indígena</h2>
+
+                <p>
+                    As produções de escritores indígenas compartilham
+                    perspectivas sobre identidade, território, espiritualidade,
+                    memória e as relações entre os seres humanos e a natureza.
+                </p>
+
+                <p>
+                    Essas obras também questionam estereótipos e mostram
+                    que os povos indígenas são diversos, contemporâneos e
+                    produtores de conhecimento e literatura.
+                </p>
+
+                <a
+                    href="obras.html?categoria=literatura-indigena"
+                    class="botao botao-principal"
+                >
+                    Conhecer obras indígenas
+                </a>
+            </div>
+
+            <div class="cultura-tema-visual cultura-visual-indigena">
+                <img
+                    src="../imgs/povos indigenas.jpg"
+                    alt="Imagem representativa da diversidade dos povos indígenas"
+                    loading="lazy"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- CULTURA POPULAR -->
+        <section
+            class="container secao cultura-tema cultura-tema-invertido"
+            id="cultura-popular"
+        >
+
+            <div class="cultura-tema-visual cultura-visual-popular">
+                <img
+                    src="../imgs/Manifestação cultural popular brasileira.webp"
+                    alt="Manifestação cultural popular brasileira"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="cultura-tema-conteudo">
+                <span class="sobretitulo">Tradições e celebrações</span>
+
+                <h2>Cultura popular brasileira</h2>
+
+                <p>
+                    A cultura popular reúne manifestações que expressam
+                    conhecimentos, crenças, criatividade e experiências
+                    compartilhadas por comunidades.
+                </p>
+
+                <p>
+                    O samba de roda, o Bumba Meu Boi, as cantigas e as
+                    narrativas populares são exemplos de manifestações que
+                    carregam influências e histórias de diferentes povos.
+                </p>
+
+                <a
+                    href="obras.html?categoria=folclore"
+                    class="botao botao-principal"
+                >
+                    Explorar obras sobre tradições
+                </a>
+            </div>
+
+        </section>
+
+
+<!-- EASTER EGG: SÍMBOLO ESCONDIDO -->
+<div class="simbolo-secreto-area">
+    <button
+        type="button"
+        class="simbolo-secreto"
+        data-easter-egg="simbolos"
+        data-easter-mensagem="Você percebeu algo que passou despercebido por muitos. ✺ Cada símbolo carrega uma história, cada tradição guarda uma memória e cada detalhe pode revelar um pouco mais sobre a nossa cultura. Você está aprendendo a enxergar além das páginas."
+        aria-label="Investigar símbolo misterioso"
+        title="Um símbolo parece estar fora do lugar..."
+    >
+        ✺
+    </button>
+</div>
+
+        <!-- CULTURA AFRO-BRASILEIRA -->
+        <section
+            class="container secao cultura-tema"
+            id="literatura-negra"
+        >
+
+            <div class="cultura-tema-conteudo">
+                <span class="sobretitulo">Ancestralidade e resistência</span>
+
+                <h2>Cultura afro-brasileira</h2>
+
+                <p>
+                    A cultura afro-brasileira é parte fundamental da formação
+                    do Brasil. Está presente na música, na dança, na culinária,
+                    nas religiões de matriz africana, nas artes e na literatura.
+                </p>
+
+                <p>
+                    Conhecer essas expressões também significa reconhecer
+                    contribuições históricas, enfrentar o racismo e valorizar
+                    as vozes negras na produção cultural brasileira.
+                </p>
+
+                <a
+                    href="escritores.html?categoria=literatura-negra"
+                    class="botao botao-principal"
+                >
+                    Conhecer escritores
+                </a>
+            </div>
+
+            <div class="cultura-tema-visual cultura-visual-negra">
+                <img
+                    src="../imgs/Representação da diversidade da cultura afro-brasileira.jpg"
+                    alt="Representação da diversidade da cultura afro-brasileira"
+                    loading="lazy"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- LITERATURA PERIFÉRICA -->
+        <section
+            class="container secao cultura-tema cultura-tema-invertido"
+            id="literatura-periferica"
+        >
+
+            <div class="cultura-tema-visual cultura-visual-periferica">
+                <img
+                    src="../imgs/Expressão artística e cultural de uma comunidade urbana.jpg"
+                    alt="Expressão artística e cultural de uma comunidade urbana"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="cultura-tema-conteudo">
+                <span class="sobretitulo">Narrativas de resistência</span>
+
+                <h2>Literatura marginal e periférica</h2>
+
+                <p>
+                    Escritores periféricos transformam experiências cotidianas,
+                    desigualdades, afetos, sonhos e conflitos em narrativas
+                    que ampliam as perspectivas presentes na literatura.
+                </p>
+
+                <p>
+                    Essas produções valorizam as vozes das comunidades e
+                    ajudam a tornar visíveis realidades que muitas vezes
+                    recebem pouco espaço nos meios tradicionais.
+                </p>
+
+                <a
+                    href="obras.html?categoria=literatura-marginal"
+                    class="botao botao-principal"
+                >
+                    Conhecer essas obras
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- MEMÓRIA BRASILEIRA -->
+        <section
+            class="container secao cultura-memoria"
+            id="memoria-brasileira"
+        >
+
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Preservar para compreender</span>
+                <h2>Por que a memória importa?</h2>
+            </div>
+
+            <div class="cultura-memoria-grid">
+
+                <article class="cultura-memoria-card">
+                    <span aria-hidden="true">📚</span>
+                    <h3>Preservar histórias</h3>
+                    <p>
+                        Livros, relatos e registros ajudam a manter vivas
+                        experiências e conhecimentos de diferentes gerações.
+                    </p>
+                </article>
+
+                <article class="cultura-memoria-card">
+                    <span aria-hidden="true">🌱</span>
+                    <h3>Valorizar identidades</h3>
+                    <p>
+                        Reconhecer diferentes culturas fortalece o respeito
+                        à diversidade e às identidades coletivas.
+                    </p>
+                </article>
+
+                <article class="cultura-memoria-card">
+                    <span aria-hidden="true">🧭</span>
+                    <h3>Compreender o presente</h3>
+                    <p>
+                        Conhecer o passado ajuda a interpretar a sociedade
+                        atual e a refletir sobre o futuro.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CULTURAS REGIONAIS -->
+        <section
+            class="container secao cultura-regional"
+            id="cultura-regional"
+        >
+
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Um país de muitas identidades</span>
+                <h2>As culturas de cada região</h2>
+
+                <p>
+                    Cada região brasileira reúne expressões culturais
+                    diversas, formadas por histórias, comunidades e encontros
+                    entre diferentes tradições.
+                </p>
+            </div>
+
+            <div class="regioes-grid">
+
+                <article class="regiao-card">
+                    <span class="regiao-numero">01</span>
+                    <h3>Norte</h3>
+                    <p>
+                        Diversidade amazônica, saberes indígenas,
+                        festas e tradições locais.
+                    </p>
+                </article>
+
+                <article class="regiao-card">
+                    <span class="regiao-numero">02</span>
+                    <h3>Nordeste</h3>
+                    <p>
+                        Literatura de cordel, maracatu, frevo, samba de roda
+                        e muitas outras expressões.
+                    </p>
+                </article>
+
+                <article class="regiao-card">
+                    <span class="regiao-numero">03</span>
+                    <h3>Centro-Oeste</h3>
+                    <p>
+                        Saberes do Cerrado, festas populares e tradições
+                        de diferentes comunidades.
+                    </p>
+                </article>
+
+                <article class="regiao-card">
+                    <span class="regiao-numero">04</span>
+                    <h3>Sudeste</h3>
+                    <p>
+                        Literatura urbana, manifestações populares e
+                        expressões culturais diversas.
+                    </p>
+                </article>
+
+                <article class="regiao-card">
+                    <span class="regiao-numero">05</span>
+                    <h3>Sul</h3>
+                    <p>
+                        Festas, danças, tradições rurais e influências
+                        culturais variadas.
+                    </p>
+                </article>
+
+            </div>
+
+            <p class="cultura-observacao">
+                Essas referências são exemplos: todas as regiões possuem
+                grande diversidade cultural interna.
+            </p>
+
+        </section>
+
+
+        <!-- OBRAS RELACIONADAS -->
+        <section class="container secao cultura-obras">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="sobretitulo">Conhecimento em cada página</span>
+                    <h2>Obras para explorar essas histórias</h2>
+                </div>
+
+                <a href="obras.html" class="link-ver-todos">
+                    Ver catálogo →
+                </a>
+            </div>
+
+            <div class="obras-grid" id="obras-cultura">
+                <!-- Obras relacionadas à cultura serão inseridas pelo JavaScript. -->
+            </div>
+
+        </section>
+
+
+        <!-- CHAMADA FINAL -->
+        <section class="container secao cultura-cta">
+
+            <span class="sobretitulo">Conhecer também é preservar</span>
+
+            <h2>Que histórias você ainda precisa descobrir?</h2>
+
+            <p>
+                Explore livros, conheça escritores e descubra as culturas
+                que ajudam a construir a memória brasileira.
+            </p>
+
+            <div class="cultura-cta-acoes">
+                <a href="obras.html" class="botao botao-principal">
+                    Explorar obras
+                </a>
+
+                <a href="escritores.html" class="botao botao-secundario">
+                    Conhecer escritores
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>Literatura, cultura e memória em um só lugar.</p>
+            </div>
+
+            <div class="rodape-links">
+
+                <div>
+                    <h3>Descubra</h3>
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura & Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+                </div>
+
+                <div>
+                    <h3>Sua jornada</h3>
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="container rodape-final">
+            <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+            <p>Histórias, culturas e memórias que nos conectam.</p>
+        </div>
+    </footer>
+<script src="../js/easter-eggs.js"></script>
+</body>
+</html>
+

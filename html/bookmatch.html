@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Descubra sua personalidade literária com o BookMatch, o quiz do ClickBook."
+    >
+
+    <title>BookMatch | ClickBook</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/bookmatch.css">
+<link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/bookmatch.js" defer></script>
+    <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo" aria-label="ClickBook - Início">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+
+            <nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+    <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+</nav>
+            <div class="cabecalho-acoes">
+
+                <a href="estante.html" class="botao-estante">
+                    Minha estante
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    aria-label="Abrir menu"
+                    aria-controls="navegacao-mobile"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </div>
+
+       <nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+</nav>
+
+    </header>
+
+
+    <main class="pagina-bookmatch">
+
+        <!-- =====================================
+             APRESENTAÇÃO DO BOOKMATCH
+        ====================================== -->
+
+        <section class="bookmatch-hero secao">
+
+            <div class="container bookmatch-hero-conteudo">
+
+                <div class="bookmatch-hero-texto">
+
+                    <span class="sobretitulo">
+                        Sua próxima história começa aqui
+                    </span>
+
+                    <h1>
+                        Qual é a sua
+                        <span>personalidade literária?</span>
+                    </h1>
+
+                    <p>
+                        Cada leitor carrega um universo dentro de si.
+                        Responda às perguntas, descubra seus gostos e
+                        encontre histórias que combinam com você.
+                    </p>
+
+                    <div class="bookmatch-informacoes">
+
+                        <span>
+                            <strong>20</strong> perguntas
+                        </span>
+
+                        <span>
+                            <strong>4</strong> etapas
+                        </span>
+
+                        <span>
+                            <strong>15</strong> perfis possíveis
+                        </span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="botao botao-principal"
+                        id="iniciar-quiz"
+                    >
+                        Descobrir meu perfil literário
+                    </button>
+
+                    <p class="bookmatch-observacao">
+                        Não existem respostas certas ou erradas.
+                        Escolha o que mais combina com você.
+                    </p>
+
+                </div>
+
+
+                <!-- ILUSTRAÇÃO DA APRESENTAÇÃO -->
+
+                <div
+                    class="bookmatch-ilustracao"
+                    id="ilustracao-bookmatch"
+                    aria-label="Ilustração do universo literário"
+                    role="img"
+                >
+
+                    <div class="livro-ilustracao livro-ilustracao-um"></div>
+
+                    <div class="livro-ilustracao livro-ilustracao-dois"></div>
+
+                    <div class="livro-ilustracao livro-ilustracao-tres"></div>
+
+                    <div class="bookmatch-simbolo" aria-hidden="true">
+                        ✦
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             INTRODUÇÃO AO QUIZ
+        ====================================== -->
+
+        <section class="bookmatch-introducao secao">
+
+            <div class="container">
+
+                <div class="secao-cabecalho">
+
+                    <span class="sobretitulo">
+                        Uma jornada por você
+                    </span>
+
+                    <h2>Como funciona?</h2>
+
+                    <p>
+                        São 20 perguntas divididas em quatro etapas.
+                        Suas escolhas vão revelar os caminhos literários
+                        que mais despertam sua curiosidade.
+                    </p>
+
+                </div>
+
+
+                <div class="bookmatch-etapas">
+
+                    <article class="etapa-card">
+
+                        <span class="etapa-numero">01</span>
+
+                        <h3>Seus gostos</h3>
+
+                        <p>
+                            Descubra quais gêneros, temas e histórias
+                            chamam sua atenção.
+                        </p>
+
+                    </article>
+
+
+                    <article class="etapa-card">
+
+                        <span class="etapa-numero">02</span>
+
+                        <h3>Sua personalidade</h3>
+
+                        <p>
+                            Explore suas características, interesses
+                            e maneiras de enxergar o mundo.
+                        </p>
+
+                    </article>
+
+
+                    <article class="etapa-card">
+
+                        <span class="etapa-numero">03</span>
+
+                        <h3>Seu universo ideal</h3>
+
+                        <p>
+                            Escolha os cenários, personagens e aventuras
+                            que mais combinam com você.
+                        </p>
+
+                    </article>
+
+
+                    <article class="etapa-card">
+
+                        <span class="etapa-numero">04</span>
+
+                        <h3>Sua jornada de leitura</h3>
+
+                        <p>
+                            Conte um pouco sobre seus hábitos e sua
+                            relação com os livros.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             QUIZ
+        ====================================== -->
+
+        <section
+            class="bookmatch-quiz secao"
+            id="bookmatch-quiz"
+            aria-label="Questionário BookMatch"
+            hidden
+        >
+
+            <div class="container">
+
+
+                <!-- CABEÇALHO DO QUESTIONÁRIO -->
+
+                <div class="quiz-cabecalho">
+
+                    <a
+                        href="#"
+                        class="quiz-sair"
+                        id="sair-quiz"
+                    >
+                        Voltar ao início
+                    </a>
+
+                    <span
+                        id="quiz-etapa"
+                        aria-live="polite"
+                    >
+                        Etapa 1 de 4
+                    </span>
+
+                </div>
+
+
+                <!-- PROGRESSO -->
+
+                <div class="quiz-progresso-container">
+
+                    <div class="quiz-progresso-informacoes">
+
+                        <span id="quiz-progresso-texto">
+                            Pergunta 1 de 20
+                        </span>
+
+                        <span id="quiz-progresso-percentual">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="quiz-progresso-trilho"
+                        role="progressbar"
+                        id="quiz-progresso"
+                        aria-label="Progresso do quiz"
+                        aria-valuemin="0"
+                        aria-valuemax="20"
+                        aria-valuenow="0"
+                    >
+
+                        <div
+                            class="quiz-progresso-barra"
+                            id="quiz-barra"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PERGUNTA ATUAL -->
+
+                <div
+                    class="quiz-conteudo"
+                    id="quiz-conteudo"
+                    aria-live="polite"
+                >
+
+                    <div class="quiz-pergunta-cabecalho">
+
+                        <span
+                            class="sobretitulo"
+                            id="quiz-categoria"
+                        >
+                            Seus gostos
+                        </span>
+
+                        <h2 id="quiz-pergunta">
+                            Sua próxima história está esperando por você.
+                        </h2>
+
+                        <p id="quiz-descricao">
+                            Responda com sinceridade e escolha a alternativa
+                            que mais combina com você.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ALTERNATIVAS GERADAS PELO JAVASCRIPT -->
+
+                    <div
+                        class="quiz-opcoes"
+                        id="quiz-opcoes"
+                        role="group"
+                        aria-label="Alternativas da pergunta"
+                    >
+                    </div>
+
+
+                    <!-- AVISO DE VALIDAÇÃO -->
+
+                    <p
+                        class="quiz-aviso"
+                        id="quiz-aviso"
+                        role="status"
+                        hidden
+                    >
+                        Escolha uma alternativa para continuar.
+                    </p>
+
+                </div>
+
+
+                <!-- GATO BIBLIOTECÁRIO -->
+
+                
+
+                <!-- NAVEGAÇÃO ENTRE PERGUNTAS -->
+
+                <div class="quiz-navegacao">
+
+                    <button
+                        type="button"
+                        class="botao botao-secundario"
+                        id="pergunta-anterior"
+                        disabled
+                    >
+                        Voltar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="botao botao-principal"
+                        id="proxima-pergunta"
+                        disabled
+                    >
+                        Próxima pergunta
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RESULTADO
+        ====================================== -->
+
+        <section
+            class="bookmatch-resultado secao"
+            id="bookmatch-resultado"
+            aria-label="Resultado do BookMatch"
+            hidden
+        >
+
+            <div class="container">
+
+
+                <!-- CABEÇALHO DO RESULTADO -->
+
+                <div class="resultado-cabecalho">
+
+                    <span
+                        class="sobretitulo"
+                        id="resultado-sobretitulo"
+                    >
+                        Seu universo literário
+                    </span>
+
+                    <h1>
+                        Descobrimos seu perfil!
+                    </h1>
+
+                    <p>
+                        Suas escolhas revelaram uma maneira especial
+                        de se conectar com as histórias.
+                    </p>
+
+                </div>
+
+
+                <!-- PERFIL PRINCIPAL -->
+
+                <article class="resultado-perfil">
+
+                    <div
+                        class="resultado-ilustracao"
+                        id="resultado-ilustracao"
+                        aria-hidden="true"
+                    >
+                        ✦
+                    </div>
+
+                    <div class="resultado-perfil-conteudo">
+
+                        <span class="resultado-identificacao">
+                            Sua personalidade literária é
+                        </span>
+
+                        <h2 id="resultado-titulo">
+                            Seu perfil aparecerá aqui
+                        </h2>
+
+                        <p id="resultado-descricao">
+                            A descrição do seu perfil será apresentada
+                            de acordo com as respostas escolhidas.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- O JAVASCRIPT INSERIRÁ AQUI O PERFIL SECUNDÁRIO -->
+
+
+                <!-- GÊNEROS COMPATÍVEIS -->
+
+                <section class="resultado-secao">
+
+                    <div class="secao-cabecalho">
+
+                        <span class="sobretitulo">
+                            Seus interesses
+                        </span>
+
+                        <h2>Gêneros que combinam com você</h2>
+
+                    </div>
+
+                    <div
+                        class="resultado-etiquetas"
+                        id="resultado-generos"
+                    >
+                    </div>
+
+                </section>
+
+
+                <!-- TEMAS COMPATÍVEIS -->
+
+                <section class="resultado-secao">
+
+                    <div class="secao-cabecalho">
+
+                        <span class="sobretitulo">
+                            O que desperta sua curiosidade
+                        </span>
+
+                        <h2>Temas que podem conquistar você</h2>
+
+                    </div>
+
+                    <div
+                        class="resultado-etiquetas"
+                        id="resultado-temas"
+                    >
+                    </div>
+
+                </section>
+
+
+                <!-- RECOMENDAÇÕES DE LIVROS -->
+
+                <section class="resultado-secao">
+
+                    <div class="secao-cabecalho">
+
+                        <span class="sobretitulo">
+                            Sua próxima leitura
+                        </span>
+
+                        <h2>Livros para descobrir</h2>
+
+                        <p>
+                            Estas recomendações são selecionadas a partir
+                            dos seus interesses e do catálogo do ClickBook.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="obras-grid resultado-obras"
+                        id="resultado-obras"
+                    >
+                    </div>
+
+
+                    <p
+                        class="resultado-sem-obras"
+                        id="resultado-sem-obras"
+                        hidden
+                    >
+                        Ainda não encontramos recomendações para este
+                        perfil. Explore nosso catálogo para descobrir
+                        novas histórias.
+                    </p>
+
+
+                    <a
+                        href="obras.html"
+                        class="botao botao-secundario"
+                    >
+                        Explorar todas as obras
+                    </a>
+
+                </section>
+
+
+                <!-- MENSAGEM FINAL DO MASCOTE -->
+
+               <!-- =====================================
+     GATO BIBLIOTECÁRIO — MASCOTE FIXO
+====================================== -->
+
+
+                <!-- OBSERVAÇÃO SOBRE O RESULTADO -->
+
+                <p class="resultado-observacao">
+                    Seu resultado é uma sugestão baseada nas suas respostas,
+                    não uma definição fixa dos seus gostos. Você pode gostar
+                    de muitos estilos diferentes!
+                </p>
+
+
+                <!-- AÇÕES FINAIS -->
+
+                <div class="resultado-acoes">
+
+                    <button
+                        type="button"
+                        class="botao botao-principal"
+                        id="refazer-quiz"
+                    >
+                        Refazer o quiz
+                    </button>
+
+                    <a
+                        href="estante.html"
+                        class="botao botao-secundario"
+                    >
+                        Ir para minha estante
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ESPAÇO PARA EASTER EGGS
+        ====================================== -->
+
+        <div
+            class="bookmatch-segredos"
+            id="bookmatch-segredos"
+            aria-live="polite"
+        >
+            <!--
+                Os Easter eggs serão implementados posteriormente
+                no arquivo easter-eggs.js.
+            -->
+        </div>
+
+    </main>
+<aside
+    class="gato-bibliotecario"
+    id="gato-bibliotecario"
+    aria-label="Bibliotecário do BookMatch"
+>
+
+    <div class="gato-personagem">
+        <img
+            src="../imgs/gato/gato-boca-fechada1.png"
+            alt="Gato Bibliotecário"
+            class="gato-avatar"
+            id="gato-avatar"
+            data-fechada-1="../imgs/gato/gato-boca-fechada1.png"
+            data-fechada-2="../imgs/gato/gato-boca-fechada2.png"
+            data-aberta-1="../imgs/gato/gato-boca-aberta1.png"
+            data-aberta-2="../imgs/gato/gato-boca-aberta2.png"
+        >
+    </div>
+
+    <div class="gato-dialogo" id="gato-dialogo">
+
+        <span class="gato-dialogo-nome">
+            O Bibliotecário
+        </span>
+
+        <p
+            id="gato-fala"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+            Miau! Estou aqui para acompanhar sua jornada literária.
+            Vamos descobrir seu universo?
+        </p>
+
+    </div>
+
+</aside>
+
+    <!-- =====================================
+         RODAPÉ
+    ====================================== -->
+
+    <footer class="rodape">
+
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>
+                    Literatura, cultura e memória em um só lugar.
+                </p>
+
+            </div>
+
+
+            <div class="rodape-links">
+
+                <div>
+
+                    <h3>Descubra</h3>
+
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura &amp; Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Sua jornada</h3>
+
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="container rodape-final">
+
+            <p>
+                © <span id="ano-atual">2026</span> ClickBook.
+            </p>
+
+            <p>
+                Histórias, culturas e memórias que nos conectam.
+            </p>
+
+        </div>
+
+    </footer>
+<script src="../js/easter-eggs.js"></script>
+</body>
+</html>

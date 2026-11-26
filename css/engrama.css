@@ -1,0 +1,458 @@
+
+/* =====================================================
+   CLICKBOOK — PÁGINA ENGRAMA
+===================================================== */
+
+.pagina-engrama {
+    overflow: hidden;
+}
+
+/* HERO */
+
+.engrama-hero {
+    padding: 85px 0 90px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(217, 155, 89, 0.13), transparent 30%),
+        var(--fundo, #faf8f4);
+}
+
+.engrama-hero-conteudo {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.engrama-hero-texto h1 {
+    margin: 18px 0;
+    font-family: var(--fonte-titulo, "Playfair Display", serif);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 1;
+    color: var(--texto, #234535);
+}
+
+.engrama-hero-texto h1 span {
+    color: var(--destaque, #d99b59);
+}
+
+.engrama-hero-texto > p {
+    max-width: 490px;
+    margin-bottom: 28px;
+    color: var(--texto-suave, #666);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.engrama-hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.engrama-legenda {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 30px;
+    color: var(--texto-suave, #777);
+    font-size: 0.82rem;
+}
+
+.engrama-ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--destaque, #d99b59);
+}
+
+/* IMAGEM PRINCIPAL */
+
+.engrama-hero-imagem {
+    position: relative;
+    min-height: 440px;
+}
+
+.engrama-imagem-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 440px;
+    padding: 35px;
+    border-radius: 10px 10px 100px 10px;
+    background:
+        linear-gradient(145deg, rgba(49, 91, 73, 0.92), rgba(35, 69, 53, 0.98));
+    color: #fffaf4;
+    text-align: center;
+}
+
+.placeholder-icone {
+    font-size: 3.5rem;
+    color: #e8bd83;
+}
+
+.engrama-imagem-placeholder strong {
+    font-family: var(--fonte-titulo, "Playfair Display", serif);
+    font-size: 1.6rem;
+}
+
+.engrama-imagem-placeholder small {
+    max-width: 260px;
+    color: rgba(255, 250, 244, 0.75);
+    line-height: 1.6;
+}
+
+.engrama-imagem-selo {
+    position: absolute;
+    right: -18px;
+    bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 22px;
+    border-radius: 5px;
+    background: #fffaf4;
+    color: var(--primaria, #315b49);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.engrama-imagem-selo span:first-child {
+    color: var(--destaque, #d99b59);
+    font-size: 1.3rem;
+}
+
+/* SOBRE */
+
+.engrama-sobre {
+    padding: 90px 0;
+    background: var(--superficie, #fff);
+}
+
+.engrama-sobre-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: start;
+}
+
+.engrama-sobre-titulo h2,
+.engrama-informacoes h2 {
+    margin-top: 16px;
+    font-family: var(--fonte-titulo, "Playfair Display", serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.2;
+    color: var(--texto, #234535);
+}
+
+.engrama-sobre-titulo h2 span {
+    display: block;
+    color: var(--primaria, #315b49);
+}
+
+.engrama-sobre-texto p {
+    margin-bottom: 20px;
+    color: var(--texto-suave, #666);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.texto-aguardando {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--destaque, #b77b39);
+    font-size: 0.8rem;
+}
+
+/* GALERIA */
+
+.engrama-galeria {
+    padding: 90px 0;
+    background: var(--fundo, #faf8f4);
+}
+
+.engrama-galeria-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: repeat(2, 190px);
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.galeria-placeholder {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 7px;
+    padding: 25px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #e7e2d9, #d8d0c2);
+    color: #315b49;
+}
+
+.galeria-placeholder::before {
+    content: "✳";
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: rgba(49, 91, 73, 0.15);
+    font-size: 5rem;
+}
+
+.galeria-placeholder > span {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+.galeria-placeholder strong {
+    font-family: var(--fonte-titulo, "Playfair Display", serif);
+    font-size: 1.25rem;
+}
+
+.galeria-placeholder small {
+    color: #647268;
+}
+
+.galeria-grande {
+    grid-row: span 2;
+}
+
+/* INFORMAÇÕES */
+
+.engrama-informacoes {
+    padding: 90px 0;
+    background: var(--superficie, #fff);
+}
+
+.engrama-informacoes-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.engrama-informacoes-conteudo > div:first-child > p {
+    max-width: 500px;
+    margin: 20px 0 28px;
+    color: var(--texto-suave, #666);
+    line-height: 1.8;
+}
+
+.engrama-instagram-card {
+    padding: 38px;
+    border: 1px solid var(--borda, #e7e2d9);
+    border-radius: 10px;
+    background: var(--fundo, #faf8f4);
+}
+
+.instagram-icone {
+    display: block;
+    margin-bottom: 25px;
+    color: var(--primaria, #315b49);
+    font-size: 2.5rem;
+}
+
+.engrama-instagram-card h3 {
+    margin: 12px 0;
+    font-family: var(--fonte-titulo, "Playfair Display", serif);
+    font-size: 1.8rem;
+    color: var(--texto, #234535);
+}
+
+.engrama-instagram-card p {
+    margin-bottom: 22px;
+    color: var(--texto-suave, #666);
+    line-height: 1.6;
+}
+
+.engrama-instagram-card a {
+    color: var(--primaria, #315b49);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.engrama-instagram-card a:hover {
+    color: var(--destaque, #d99b59);
+}
+
+/* CHAMADA FINAL */
+
+.engrama-final {
+    padding: 85px 0;
+    background: var(--primaria-escura, #234535);
+    color: #fffaf4;
+    text-align: center;
+}
+
+.engrama-final-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.engrama-final .sobretitulo {
+    color: #e8bd83;
+}
+
+.engrama-final h2 {
+    max-width: 750px;
+    margin: 18px 0;
+    font-family: var(--fonte-titulo, "Playfair Display", serif);
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+    line-height: 1.2;
+}
+
+.engrama-final p {
+    max-width: 500px;
+    margin-bottom: 28px;
+    color: rgba(255, 250, 244, 0.8);
+    line-height: 1.7;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .engrama-hero-conteudo {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .engrama-hero-texto {
+        max-width: 650px;
+    }
+
+    .engrama-hero-imagem {
+        min-height: 350px;
+    }
+
+    .engrama-imagem-placeholder {
+        min-height: 350px;
+    }
+
+    .engrama-sobre-conteudo {
+        gap: 40px;
+    }
+
+    .engrama-informacoes-conteudo {
+        gap: 35px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .engrama-hero {
+        padding: 55px 0 65px;
+    }
+
+    .engrama-hero-texto h1 {
+        font-size: 3.7rem;
+    }
+
+    .engrama-hero-imagem,
+    .engrama-imagem-placeholder {
+        min-height: 290px;
+    }
+
+    .engrama-imagem-selo {
+        right: -5px;
+        bottom: 15px;
+    }
+
+    .engrama-sobre,
+    .engrama-galeria,
+    .engrama-informacoes {
+        padding: 65px 0;
+    }
+
+    .engrama-sobre-conteudo,
+    .engrama-informacoes-conteudo {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .engrama-galeria-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 150px;
+        gap: 10px;
+    }
+
+    .galeria-grande {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .galeria-placeholder {
+        padding: 15px;
+    }
+
+    .galeria-placeholder strong {
+        font-size: 1rem;
+    }
+
+    .galeria-placeholder small {
+        font-size: 0.7rem;
+    }
+
+    .engrama-instagram-card {
+        padding: 28px;
+    }
+
+    .engrama-final {
+        padding: 65px 0;
+    }
+
+}
+/* IMAGENS REAIS DO ENGRAMA */
+
+.engrama-imagem-placeholder {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: #234535;
+}
+
+.engrama-imagem-placeholder img {
+    width: 100%;
+    height: 440px;
+    display: block;
+    object-fit: cover;
+    border-radius: 10px 10px 100px 10px;
+}
+
+.engrama-galeria-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.engrama-galeria-grid img.galeria-grande {
+    grid-row: span 2;
+}
+
+@media (max-width: 900px) {
+    .engrama-imagem-placeholder img {
+        height: 350px;
+    }
+}
+
+@media (max-width: 650px) {
+    .engrama-imagem-placeholder img {
+        height: 290px;
+    }
+
+    .engrama-galeria-grid img.galeria-grande {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+}

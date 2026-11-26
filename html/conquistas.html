@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Acompanhe suas metas e conquistas literárias no ClickBook."
+    >
+
+    <title>Conquistas | ClickBook</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/conquistas.css">
+    <link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/conquistas.js" defer></script>
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo" aria-label="ClickBook - Início">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+<nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+    <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+</nav>
+            <div class="cabecalho-acoes">
+                <a href="estante.html" class="botao-estante">
+                    Minha estante
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    aria-label="Abrir menu"
+                    aria-controls="navegacao-mobile"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+<nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+</nav>
+    </header>
+
+
+    <main class="pagina-conquistas">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="conquistas-hero secao">
+            <div class="container">
+
+                <span class="sobretitulo">Sua jornada merece ser celebrada</span>
+
+                <h1>
+                    Cada página é uma conquista.
+                </h1>
+
+                <p>
+                    Acompanhe seu progresso, estabeleça metas e celebre
+                    cada passo da sua jornada literária.
+                </p>
+
+                <a href="estante.html" class="botao botao-principal">
+                    Continuar lendo
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- RESUMO DO PROGRESSO -->
+        <section class="conquistas-resumo secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <span class="sobretitulo">Seu progresso</span>
+                    <h2>Uma jornada de descobertas</h2>
+                </div>
+
+                <div class="conquistas-estatisticas">
+
+                    <article class="estatistica-card">
+                        <span class="estatistica-icone" aria-hidden="true">
+                            🏆
+                        </span>
+                        <strong id="total-conquistas">0</strong>
+                        <span>Conquistas desbloqueadas</span>
+                    </article>
+
+                    <article class="estatistica-card">
+                        <span class="estatistica-icone" aria-hidden="true">
+                            🔒
+                        </span>
+                        <strong id="conquistas-bloqueadas">0</strong>
+                        <span>Conquistas a descobrir</span>
+                    </article>
+
+                    <article class="estatistica-card">
+                        <span class="estatistica-icone" aria-hidden="true">
+                            📖
+                        </span>
+                        <strong id="livros-concluidos">0</strong>
+                        <span>Livros concluídos</span>
+                    </article>
+
+                    <article class="estatistica-card">
+                        <span class="estatistica-icone" aria-hidden="true">
+                            🎯
+                        </span>
+                        <strong id="metas-concluidas">0</strong>
+                        <span>Metas concluídas</span>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- META ANUAL DE LEITURA -->
+        <section class="conquistas-meta secao">
+            <div class="container">
+
+                <article class="meta-leitura-cartao">
+
+                    <div class="meta-leitura-texto">
+
+                        <span class="sobretitulo">Seu próximo desafio</span>
+
+                        <h2>Minha meta de leitura</h2>
+
+                        <p>
+                            Defina quantos livros deseja concluir e acompanhe
+                            seu progresso ao longo do ano.
+                        </p>
+
+                        <form id="formulario-meta">
+
+                            <div class="campo-meta">
+                                <label for="meta-quantidade">
+                                    Minha meta anual de livros
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="meta-quantidade"
+                                    name="meta"
+                                    min="1"
+                                    max="365"
+                                    value="12"
+                                    required
+                                >
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="botao botao-principal"
+                                id="salvar-meta-conquistas"
+                            >
+                                Salvar minha meta
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <div class="meta-leitura-progresso">
+
+                        <div
+                            class="meta-circulo"
+                            id="meta-circulo"
+                        >
+                            <span id="meta-percentual">0%</span>
+                        </div>
+
+                        <p id="meta-texto">
+                            Você concluiu 0 de 12 livros.
+                        </p>
+
+                        <div
+                            class="meta-barra-trilho"
+                            role="progressbar"
+                            id="meta-barra-progresso"
+                            aria-label="Progresso da meta anual"
+                            aria-valuemin="0"
+                            aria-valuemax="12"
+                            aria-valuenow="0"
+                        >
+                            <div
+                                class="meta-barra"
+                                id="meta-barra"
+                            ></div>
+                        </div>
+
+                        <p id="meta-mensagem">
+                            Toda grande jornada começa com uma página.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <p id="mensagem-meta" role="status" hidden></p>
+
+            </div>
+        </section>
+
+
+        <!-- FILTROS DAS CONQUISTAS -->
+        <section class="conquistas-catalogo secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <span class="sobretitulo">Suas realizações</span>
+                    <h2>Galeria de conquistas</h2>
+
+                    <p>
+                        Cada conquista representa uma etapa da sua
+                        experiência com a leitura e com o ClickBook.
+                    </p>
+                </div>
+
+                <div
+                    class="conquistas-filtros"
+                    role="group"
+                    aria-label="Filtrar conquistas"
+                >
+
+                    <button
+                        type="button"
+                        class="conquista-filtro ativo"
+                        data-filtro-conquista="todas"
+                        aria-pressed="true"
+                    >
+                        Todas
+                        <span id="contador-todas">0</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="conquista-filtro"
+                        data-filtro-conquista="desbloqueadas"
+                        aria-pressed="false"
+                    >
+                        Desbloqueadas
+                        <span id="contador-desbloqueadas">0</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="conquista-filtro"
+                        data-filtro-conquista="bloqueadas"
+                        aria-pressed="false"
+                    >
+                        Bloqueadas
+                        <span id="contador-bloqueadas">0</span>
+                    </button>
+
+                </div>
+
+
+                <!-- LISTA GERADA PELO JAVASCRIPT -->
+                <div
+                    class="conquistas-grid"
+                    id="lista-conquistas"
+                    aria-live="polite"
+                >
+                </div>
+
+
+                <!-- ESTADO VAZIO -->
+                <div
+                    class="conquistas-vazio"
+                    id="conquistas-vazio"
+                    hidden
+                >
+                    <span class="conquistas-vazio-icone" aria-hidden="true">
+                        📚
+                    </span>
+
+                    <h3>Esta página ainda guarda descobertas.</h3>
+
+                    <p>
+                        Continue explorando livros, completando leituras
+                        e participando das atividades do ClickBook.
+                    </p>
+
+                    <a href="estante.html" class="botao botao-principal">
+                        Explorar minha estante
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- DESAFIOS ESPECIAIS -->
+        <section class="conquistas-desafios secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <span class="sobretitulo">Além das páginas</span>
+                    <h2>Desafios especiais</h2>
+
+                    <p>
+                        Explore diferentes partes do ClickBook para
+                        descobrir novas formas de se conectar com a literatura.
+                    </p>
+                </div>
+
+                <div class="desafios-grid">
+
+                    <article class="desafio-card">
+                        <span class="desafio-icone" aria-hidden="true">
+                            🔎
+                        </span>
+
+                        <h3>Explorador literário</h3>
+
+                        <p>
+                            Conheça diferentes obras, autores e gêneros.
+                        </p>
+
+                        <a href="obras.html">
+                            Explorar obras
+                        </a>
+                    </article>
+
+                    <article class="desafio-card">
+                        <span class="desafio-icone" aria-hidden="true">
+                            🌎
+                        </span>
+
+                        <h3>Guardião da memória</h3>
+
+                        <p>
+                            Descubra histórias, tradições e culturas brasileiras.
+                        </p>
+
+                        <a href="cultura.html">
+                            Explorar culturas
+                        </a>
+                    </article>
+
+                    <article class="desafio-card">
+                        <span class="desafio-icone" aria-hidden="true">
+                            🐈
+                        </span>
+
+                        <h3>Amigo do Bibliotecário</h3>
+
+                        <p>
+                            Descubra o quiz literário e fique atento
+                            às surpresas escondidas pelo ClickBook.
+                        </p>
+
+                        <a href="bookmatch.html">
+                            Conhecer o BookMatch
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MENSAGEM FINAL -->
+        <section class="conquistas-final secao">
+            <div class="container">
+
+                <div class="conquistas-final-conteudo">
+
+                    <span class="sobretitulo">
+                        A próxima história espera por você
+                    </span>
+
+                    <h2>Continue escrevendo sua jornada.</h2>
+
+                    <p>
+                        Não importa quantas páginas você leu.
+                        Cada descoberta pode abrir uma nova porta.
+                    </p>
+
+                    <a href="obras.html" class="botao botao-principal">
+                        Encontrar minha próxima leitura
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>Literatura, cultura e memória em um só lugar.</p>
+            </div>
+
+            <div class="rodape-links">
+
+                <div>
+                    <h3>Descubra</h3>
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura &amp; Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+                </div>
+
+                <div>
+                    <h3>Sua jornada</h3>
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="container rodape-final">
+            <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+            <p>Histórias, culturas e memórias que nos conectam.</p>
+        </div>
+    </footer>
+<script src="../js/easter-eggs.js"></script>
+</body>
+</html>

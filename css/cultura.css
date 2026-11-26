@@ -1,0 +1,1210 @@
+
+/* ========================================
+   CLICKBOOK — CULTURA E MEMÓRIA
+   Arquivo: css/cultura.css
+   Identidade editorial
+======================================== */
+
+/* BASE */
+
+.cultura-pagina {
+    padding-bottom: 90px;
+    overflow: hidden;
+}
+
+.cultura-pagina section {
+    scroll-margin-top: 100px;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.cultura-hero {
+    position: relative;
+    padding: 75px 0 65px;
+    background:
+        radial-gradient(circle at 5% 90%, rgba(217,155,89,.12), transparent 30%),
+        var(--fundo);
+}
+
+.cultura-hero-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.cultura-hero-texto {
+    max-width: 620px;
+}
+
+.cultura-sobretitulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: var(--primaria);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cultura-sobretitulo::before {
+    content: "";
+    width: 27px;
+    height: 1px;
+    background: var(--destaque);
+}
+
+.cultura-hero h1 {
+    margin: 0 0 24px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(43px, 5.5vw, 70px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -2px;
+}
+
+.cultura-hero h1 span {
+    color: var(--primaria);
+    font-style: italic;
+}
+
+.cultura-hero p {
+    max-width: 530px;
+    margin-bottom: 30px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.cultura-hero .btn,
+.cultura-hero .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Ilustração atual do HTML */
+
+.cultura-hero-ilustracao {
+    position: relative;
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 48% 48% 12px 12px;
+    background:
+        linear-gradient(145deg, rgba(49,91,73,.12), rgba(217,155,89,.2)),
+        var(--primaria-clara);
+}
+
+.cultura-hero-ilustracao::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(49,91,73,.25);
+    border-radius: 50%;
+}
+
+.cultura-hero-ilustracao::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(49,91,73,.2);
+    border-radius: 50%;
+}
+
+.cultura-forma {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.forma-um {
+    top: 12%;
+    right: 12%;
+    width: 75px;
+    height: 75px;
+    background: rgba(217,155,89,.45);
+}
+
+.forma-dois {
+    bottom: 12%;
+    left: 10%;
+    width: 110px;
+    height: 110px;
+    background: rgba(49,91,73,.2);
+}
+
+.forma-tres {
+    top: 35%;
+    left: 15%;
+    width: 35px;
+    height: 35px;
+    background: rgba(217,155,89,.7);
+}
+
+.cultura-hero-ilustracao > span {
+    position: relative;
+    z-index: 2;
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: 150px;
+}
+
+/* ========================================
+   INTRODUÇÃO
+======================================== */
+
+.cultura-introducao {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    align-items: start;
+    gap: 65px;
+    padding: 85px 0;
+    border-top: 1px solid var(--borda);
+}
+
+.cultura-introducao h2 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.cultura-introducao p {
+    margin-bottom: 18px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* ========================================
+   EXPLORAR CULTURAS
+======================================== */
+
+.explorar-culturas {
+    padding: 75px 0;
+    background: var(--superficie);
+}
+
+.cultura-cabecalho,
+.explorar-culturas > .container > header {
+    max-width: 720px;
+    margin-bottom: 38px;
+}
+
+.cultura-cabecalho span,
+.explorar-culturas .sobretitulo {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--destaque);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.explorar-culturas h2 {
+    margin-bottom: 14px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(32px, 4vw, 45px);
+    line-height: 1.2;
+}
+
+.explorar-culturas p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.culturas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.culturas-grid .cultura-card {
+    position: relative;
+    min-height: 235px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    padding: 25px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background: var(--fundo);
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.culturas-grid .cultura-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(35,69,53,.1);
+}
+
+.culturas-grid .cultura-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.culturas-grid .cultura-card span:first-child {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    margin-bottom: auto;
+    border-radius: 50%;
+    background: var(--primaria-clara);
+    color: var(--primaria);
+    font-size: 20px;
+}
+
+.culturas-grid .cultura-card h3 {
+    margin: 28px 0 9px;
+    color: var(--texto);
+    font-family: var(--fonte-titulo);
+    font-size: 23px;
+    line-height: 1.25;
+}
+
+.culturas-grid .cultura-card p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.culturas-grid .cultura-card::after {
+    content: "↗";
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    color: var(--primaria);
+    font-size: 19px;
+    transition: transform .2s ease;
+}
+
+.culturas-grid .cultura-card:hover::after {
+    transform: translate(3px, -3px);
+}
+
+/* ========================================
+   TEMAS CULTURAIS
+======================================== */
+
+.cultura-tema {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    padding: 85px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.cultura-tema:nth-of-type(even) {
+    background: transparent;
+}
+
+.cultura-tema > div {
+    min-width: 0;
+}
+
+.cultura-tema h2 {
+    margin: 12px 0 20px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+}
+
+.cultura-tema p {
+    margin-bottom: 17px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.cultura-tema img {
+    width: 100%;
+    height: 390px;
+    display: block;
+    object-fit: cover;
+    border-radius: 5px var(--raio-grande) 5px var(--raio-grande);
+    box-shadow: 16px 16px 0 var(--primaria-clara);
+}
+
+.cultura-tema:nth-of-type(even) img {
+    box-shadow: -16px 16px 0 var(--primaria-clara);
+}
+
+.cultura-tema span {
+    display: inline-block;
+    color: var(--destaque);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   MEMÓRIA BRASILEIRA
+======================================== */
+
+.cultura-memoria {
+    padding: 90px 0;
+    background: var(--superficie);
+}
+
+.cultura-memoria h2 {
+    max-width: 650px;
+    margin: 0 0 18px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(33px, 4vw, 48px);
+    line-height: 1.2;
+}
+
+.cultura-memoria > .container > p {
+    max-width: 700px;
+    margin-bottom: 40px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.cultura-memoria .memoria-grid,
+.cultura-memoria .memoria-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cultura-memoria .memoria-card {
+    padding: 28px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background: var(--fundo);
+    transition: transform .25s ease;
+}
+
+.cultura-memoria .memoria-card:hover {
+    transform: translateY(-5px);
+}
+
+.cultura-memoria .memoria-card span {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.cultura-memoria .memoria-card h3 {
+    margin-bottom: 12px;
+    font-family: var(--fonte-titulo);
+    font-size: 21px;
+}
+
+.cultura-memoria .memoria-card p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   CULTURAS REGIONAIS
+======================================== */
+
+.cultura-regional {
+    padding: 90px 0;
+}
+
+.cultura-regional h2 {
+    margin-bottom: 15px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(32px, 4vw, 45px);
+}
+
+.cultura-regional > .container > p {
+    max-width: 700px;
+    margin-bottom: 35px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.cultura-regional .regioes-grid,
+.cultura-regional .regioes-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.cultura-regional .regiao-card {
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+    transition: background .2s ease, transform .2s ease;
+}
+
+.cultura-regional .regiao-card:hover {
+    transform: translateY(-4px);
+    background: var(--primaria-clara);
+}
+
+.cultura-regional .regiao-card h3 {
+    margin-bottom: 8px;
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: 19px;
+}
+
+.cultura-regional .regiao-card p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   OBRAS RELACIONADAS
+======================================== */
+
+.cultura-obras {
+    padding: 75px 0;
+    background: var(--superficie);
+}
+
+.cultura-obras h2 {
+    margin-bottom: 15px;
+    font-family: var(--fonte-titulo);
+    font-size: 36px;
+}
+
+/* ========================================
+   CHAMADA FINAL
+======================================== */
+
+.cultura-cta {
+    position: relative;
+    overflow: hidden;
+    margin-top: 75px;
+    padding: 65px 35px;
+    border-radius: var(--raio-grande);
+    background:
+        radial-gradient(circle at 90% 0%, rgba(217,155,89,.2), transparent 35%),
+        var(--primaria-escura);
+    color: #fff;
+    text-align: center;
+}
+
+.cultura-cta h2 {
+    max-width: 700px;
+    margin: 0 auto 17px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.25;
+}
+
+.cultura-cta p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.cultura-cta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 23px;
+    border-radius: 30px;
+    background: #fff;
+    color: var(--primaria-escura);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s ease;
+}
+
+.cultura-cta a:hover {
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 900px) {
+    .cultura-hero-conteudo {
+        gap: 35px;
+    }
+
+    .cultura-hero-ilustracao {
+        min-height: 330px;
+    }
+
+    .cultura-introducao {
+        gap: 35px;
+    }
+
+    .culturas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cultura-tema {
+        gap: 35px;
+    }
+
+    .cultura-tema img {
+        height: 320px;
+    }
+
+    .cultura-regional .regioes-grid,
+    .cultura-regional .regioes-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .cultura-hero {
+        padding: 50px 0;
+    }
+
+    .cultura-hero-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .cultura-hero h1 {
+        font-size: clamp(39px, 10vw, 53px);
+    }
+
+    .cultura-hero-ilustracao {
+        min-height: 280px;
+        border-radius: 150px 150px 12px 12px;
+    }
+
+    .cultura-hero-ilustracao > span {
+        font-size: 110px;
+    }
+
+    .cultura-introducao {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 55px 0;
+    }
+
+    .explorar-culturas,
+    .cultura-memoria,
+    .cultura-regional {
+        padding: 60px 0;
+    }
+
+    .culturas-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .culturas-grid .cultura-card {
+        min-height: 190px;
+    }
+
+    .cultura-tema {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 60px 0;
+    }
+
+    .cultura-tema img {
+        height: 270px;
+        box-shadow: 9px 9px 0 var(--primaria-clara);
+    }
+
+    .cultura-tema:nth-of-type(even) img {
+        box-shadow: 9px 9px 0 var(--primaria-clara);
+    }
+
+    .cultura-memoria .memoria-grid,
+    .cultura-memoria .memoria-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .cultura-regional .regioes-grid,
+    .cultura-regional .regioes-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cultura-cta {
+        margin-top: 45px;
+        padding: 45px 22px;
+    }
+}
+
+@media (max-width: 360px) {
+    .cultura-regional .regioes-grid,
+    .cultura-regional .regioes-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .culturas-grid .cultura-card,
+    .cultura-memoria .memoria-card,
+    .cultura-regional .regiao-card,
+    .cultura-cta a {
+        transition: none;
+    }
+}
+
+/* ========================================
+   CLICKBOOK — DETALHES VISUAIS EXTRAS
+   Complemento de cultura.css
+======================================== */
+
+/* Textura decorativa geral */
+
+.cultura-introducao,
+.cultura-tema,
+.cultura-regional {
+    position: relative;
+}
+
+.cultura-introducao::after {
+    content: "✳";
+    position: absolute;
+    right: 3%;
+    bottom: 5px;
+    color: rgba(217, 155, 89, .22);
+    font-size: 85px;
+    pointer-events: none;
+}
+
+/* Hero — elementos flutuantes */
+
+.cultura-hero-ilustracao {
+    isolation: isolate;
+}
+
+.cultura-hero-ilustracao::before {
+    width: 310px;
+    height: 310px;
+    box-shadow:
+        0 0 0 25px rgba(49, 91, 73, .035),
+        0 0 0 50px rgba(49, 91, 73, .025);
+}
+
+.cultura-hero-ilustracao .forma-um {
+    animation: cultura-flutuar 6s ease-in-out infinite;
+}
+
+.cultura-hero-ilustracao .forma-dois {
+    animation: cultura-flutuar 7s ease-in-out infinite reverse;
+}
+
+.cultura-hero-ilustracao .forma-tres {
+    animation: cultura-flutuar 5s ease-in-out infinite;
+}
+
+@keyframes cultura-flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Introdução — destaque editorial */
+
+.cultura-introducao {
+    padding-top: 95px;
+    padding-bottom: 95px;
+}
+
+.cultura-introducao h2 {
+    position: relative;
+    padding-left: 22px;
+}
+
+.cultura-introducao h2::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    width: 3px;
+    border-radius: 5px;
+    background: var(--destaque);
+}
+
+.cultura-introducao > div:last-child {
+    padding: 25px 30px;
+    border-radius: var(--raio-medio);
+    background:
+        linear-gradient(120deg, rgba(49, 91, 73, .055), transparent),
+        var(--superficie);
+}
+
+/* Categorias — cartões mais elaborados */
+
+.culturas-grid .cultura-card {
+    min-height: 260px;
+    isolation: isolate;
+}
+
+.culturas-grid .cultura-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -35px;
+    bottom: -55px;
+    width: 160px;
+    height: 160px;
+    border: 1px solid rgba(49, 91, 73, .12);
+    border-radius: 50%;
+    transition: transform .35s ease;
+}
+
+.culturas-grid .cultura-card:hover::before {
+    transform: scale(1.25);
+}
+
+.culturas-grid .cultura-card:nth-child(2n) {
+    background:
+        linear-gradient(145deg, rgba(217, 155, 89, .10), transparent 65%),
+        var(--fundo);
+}
+
+.culturas-grid .cultura-card:nth-child(3n) {
+    background:
+        linear-gradient(145deg, rgba(49, 91, 73, .09), transparent 65%),
+        var(--fundo);
+}
+
+.culturas-grid .cultura-card span:first-child {
+    width: 50px;
+    height: 50px;
+    font-size: 23px;
+    box-shadow: 0 5px 15px rgba(35, 69, 53, .08);
+}
+
+/* Temas — números e detalhes */
+
+.cultura-tema {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.cultura-tema:nth-child(even) {
+    background:
+        linear-gradient(90deg, transparent 70%, rgba(49, 91, 73, .035));
+}
+
+.cultura-tema > div:first-child {
+    position: relative;
+}
+
+.cultura-tema > div:first-child::before {
+    content: "CULTURA E IDENTIDADE";
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: var(--primaria-clara);
+    color: var(--primaria);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.cultura-tema img {
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.cultura-tema img:hover {
+    transform: translateY(-5px);
+    box-shadow: 20px 20px 0 rgba(49, 91, 73, .15);
+}
+
+/* Memória — mais personalidade */
+
+.cultura-memoria {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 95% 5%, rgba(217, 155, 89, .13), transparent 28%),
+        radial-gradient(circle at 0% 100%, rgba(49, 91, 73, .07), transparent 30%),
+        var(--superficie);
+}
+
+.cultura-memoria::after {
+    content: "MEMÓRIA";
+    position: absolute;
+    top: 25px;
+    right: -15px;
+    color: rgba(49, 91, 73, .045);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(65px, 12vw, 150px);
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.cultura-memoria .memoria-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 230px;
+    padding: 30px;
+}
+
+.cultura-memoria .memoria-card::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    bottom: -45px;
+    width: 115px;
+    height: 115px;
+    border: 1px solid rgba(49, 91, 73, .13);
+    border-radius: 50%;
+}
+
+.cultura-memoria .memoria-card span {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--primaria-clara);
+}
+
+/* Regiões — cartões com destaque */
+
+.cultura-regional {
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 100% 100%, rgba(217, 155, 89, .10), transparent 30%);
+}
+
+.cultura-regional .regiao-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    padding: 24px 18px;
+}
+
+.cultura-regional .regiao-card::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    border: 1px solid rgba(49, 91, 73, .2);
+    border-radius: 50%;
+}
+
+.cultura-regional .regiao-card:nth-child(odd) {
+    background:
+        linear-gradient(150deg, rgba(49, 91, 73, .09), transparent),
+        var(--superficie);
+}
+
+.cultura-regional .regiao-card:nth-child(even) {
+    background:
+        linear-gradient(150deg, rgba(217, 155, 89, .12), transparent),
+        var(--superficie);
+}
+
+.cultura-regional .regiao-card h3 {
+    font-size: 22px;
+}
+
+.cultura-regional .regiao-card:hover {
+    border-color: var(--primaria);
+    box-shadow: 0 10px 25px rgba(35, 69, 53, .08);
+}
+
+/* CTA — detalhes de fundo */
+
+.cultura-cta {
+    isolation: isolate;
+}
+
+.cultura-cta::before,
+.cultura-cta::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cultura-cta::before {
+    top: -100px;
+    left: -70px;
+    width: 280px;
+    height: 280px;
+}
+
+.cultura-cta::after {
+    right: -60px;
+    bottom: -130px;
+    width: 350px;
+    height: 350px;
+}
+
+/* Divisórias decorativas */
+
+.explorar-culturas > .container > header::after,
+.cultura-regional > .container > h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    margin-top: 18px;
+    border-radius: 5px;
+    background: var(--destaque);
+}
+
+/* Ajustes para telas menores */
+
+@media (max-width: 650px) {
+    .cultura-introducao {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .cultura-introducao > div:last-child {
+        padding: 20px;
+    }
+
+    .cultura-tema {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .cultura-memoria::after {
+        top: 10px;
+        font-size: 65px;
+    }
+
+    .cultura-regional .regiao-card {
+        min-height: 155px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cultura-hero-ilustracao .forma-um,
+    .cultura-hero-ilustracao .forma-dois,
+    .cultura-hero-ilustracao .forma-tres {
+        animation: none;
+    }
+}
+
+/* ========================================
+   CORREÇÃO — MEMÓRIA BRASILEIRA
+======================================== */
+
+.cultura-memoria {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 0;
+    background:
+        radial-gradient(
+            circle at 95% 5%,
+            rgba(217, 155, 89, .13),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(49, 91, 73, .07),
+            transparent 30%
+        ),
+        var(--superficie);
+}
+
+/* Cabeçalho */
+
+.cultura-memoria .secao-cabecalho {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 35px;
+}
+
+.cultura-memoria .secao-cabecalho h2 {
+    max-width: 650px;
+    margin: 10px 0 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(32px, 4vw, 45px);
+    line-height: 1.2;
+}
+
+/* Grade dos três cartões */
+
+.cultura-memoria-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Cartões */
+
+.cultura-memoria-card {
+    position: relative;
+    min-width: 0;
+    min-height: 245px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background: var(--fundo);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.cultura-memoria-card:hover {
+    transform: translateY(-6px);
+    border-color: #c9d6ca;
+    box-shadow: 0 15px 35px rgba(35, 69, 53, .09);
+}
+
+/* Círculo decorativo */
+
+.cultura-memoria-card::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    bottom: -45px;
+    width: 135px;
+    height: 135px;
+    border: 1px solid rgba(49, 91, 73, .13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cultura-memoria-card:nth-child(2) {
+    background:
+        linear-gradient(145deg, rgba(217, 155, 89, .10), transparent 70%),
+        var(--fundo);
+}
+
+.cultura-memoria-card:nth-child(3) {
+    background:
+        linear-gradient(145deg, rgba(49, 91, 73, .09), transparent 70%),
+        var(--fundo);
+}
+
+/* Ícones */
+
+.cultura-memoria-card > span {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    background: var(--primaria-clara);
+    font-size: 25px;
+}
+
+/* Textos */
+
+.cultura-memoria-card h3 {
+    margin: 0 0 12px;
+    color: var(--texto);
+    font-family: var(--fonte-titulo);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.cultura-memoria-card p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+    .cultura-memoria-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .cultura-memoria {
+        padding: 60px 0;
+    }
+
+    .cultura-memoria-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .cultura-memoria-card {
+        min-height: 210px;
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cultura-memoria-card {
+        transition: none;
+    }
+}
+
+/* ========================================
+   CORREÇÃO — SUBTÍTULOS DOS CARDS CULTURAIS
+======================================== */
+
+.culturas-grid .cultura-card span:first-child {
+    width: auto;
+    height: auto;
+    display: inline-block;
+    margin: 0 0 auto;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--destaque);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    box-shadow: none;
+}
+
+/* Mantém os subtítulos acima dos títulos */
+
+.culturas-grid .cultura-card {
+    justify-content: flex-end;
+}
+
+.culturas-grid .cultura-card h3 {
+    margin-top: 28px;
+}

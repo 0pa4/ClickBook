@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Perfil do escritor | ClickBook</title>
+
+    <meta
+        name="description"
+        content="Conheça a história, a trajetória e as obras deste escritor no ClickBook."
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/escritor.css">
+<link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/escritor.js" defer></script>
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+<nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+    <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+</nav>
+            <div class="cabecalho-acoes">
+                <a href="estante.html" class="botao-estante">
+                    Minha estante
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="navegacao-mobile"
+                >
+                    ☰
+                </button>
+            </div>
+
+        </div>
+
+        <nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+</nav>
+    </header>
+
+
+    <main>
+
+        <!-- CAMINHO DA PÁGINA -->
+        <section class="container caminho-pagina">
+            <a href="index.html">Início</a>
+            <span>/</span>
+            <a href="escritores.html">Escritores</a>
+            <span>/</span>
+            <span id="breadcrumb-escritor">Perfil do escritor</span>
+        </section>
+
+
+        <!-- PERFIL PRINCIPAL -->
+        <section class="container secao perfil-escritor" id="perfil-escritor">
+
+            <div class="perfil-escritor-imagem">
+                <img
+                    src="img/escritores/escritor-padrao.png"
+                    alt="Retrato do escritor"
+                    id="imagem-escritor"
+                >
+            </div>
+
+            <div class="perfil-escritor-conteudo">
+
+                <div class="escritor-categorias" id="categorias-escritor">
+                    <span>Literatura brasileira</span>
+                </div>
+
+                <h1 id="nome-escritor">Carregando escritor...</h1>
+
+                <p class="escritor-periodo" id="periodo-escritor">
+                    Informações biográficas
+                </p>
+
+                <p class="escritor-frase" id="frase-escritor">
+                    Cada voz carrega uma história que merece ser conhecida.
+                </p>
+
+                <div class="perfil-escritor-estatisticas">
+
+                    <div class="escritor-estatistica">
+                        <span class="estatistica-valor" id="quantidade-obras">
+                            0
+                        </span>
+                        <span class="estatistica-descricao">Obras no catálogo</span>
+                    </div>
+
+                    <div class="escritor-estatistica">
+                        <span class="estatistica-valor" id="origem-escritor">
+                            —
+                        </span>
+                        <span class="estatistica-descricao">Origem</span>
+                    </div>
+
+                </div>
+
+                <a href="#obras-escritor" class="botao botao-principal">
+                    Conhecer suas obras
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- BIOGRAFIA -->
+        <section class="container secao biografia-escritor">
+
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Conheça sua trajetória</span>
+                <h2>Quem foi este escritor?</h2>
+            </div>
+
+            <div class="biografia-conteudo">
+                <p id="biografia-escritor">
+                    A biografia deste escritor será apresentada aqui.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- TRAJETÓRIA E CONTEXTO -->
+        <section class="container secao trajetoria-escritor">
+
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Além das palavras</span>
+                <h2>Trajetória e importância</h2>
+            </div>
+
+            <div class="trajetoria-grid">
+
+                <article class="trajetoria-card">
+                    <span class="trajetoria-icone" aria-hidden="true">✍</span>
+
+                    <h3>Estilo literário</h3>
+
+                    <p id="estilo-escritor">
+                        Informações sobre o estilo e as características
+                        da escrita deste autor.
+                    </p>
+                </article>
+
+                <article class="trajetoria-card">
+                    <span class="trajetoria-icone" aria-hidden="true">📜</span>
+
+                    <h3>Contexto histórico</h3>
+
+                    <p id="contexto-escritor">
+                        Conheça o período histórico e o contexto em que
+                        o escritor desenvolveu sua obra.
+                    </p>
+                </article>
+
+                <article class="trajetoria-card">
+                    <span class="trajetoria-icone" aria-hidden="true">🌎</span>
+
+                    <h3>Legado cultural</h3>
+
+                    <p id="legado-escritor">
+                        Descubra a contribuição deste escritor para
+                        a literatura e para a cultura.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRINCIPAIS TEMAS -->
+        <section class="container secao temas-escritor">
+
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">O que suas obras exploram</span>
+                <h2>Temas presentes em sua escrita</h2>
+            </div>
+
+            <div class="temas-lista" id="temas-escritor">
+                <!-- Os temas serão inseridos pelo JavaScript. -->
+            </div>
+
+        </section>
+
+
+        <!-- OBRAS DO ESCRITOR -->
+        <section
+            class="container secao obras-do-escritor"
+            id="obras-escritor"
+        >
+
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="sobretitulo">Palavras que atravessam gerações</span>
+                    <h2>Obras deste escritor</h2>
+                </div>
+
+                <a href="obras.html" class="link-ver-todos">
+                    Explorar catálogo →
+                </a>
+            </div>
+
+            <p class="obras-escritor-resumo" id="resumo-obras-escritor">
+                As obras deste escritor aparecerão aqui.
+            </p>
+
+            <div class="obras-grid" id="lista-obras-escritor">
+                <!-- As obras relacionadas serão inseridas pelo JavaScript. -->
+            </div>
+
+            <div class="obras-escritor-vazio" id="obras-escritor-vazio" hidden>
+                <p>
+                    Ainda não há obras deste escritor cadastradas no catálogo.
+                </p>
+
+                <a href="obras.html" class="botao botao-secundario">
+                    Explorar outras obras
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- ESCRITOR NÃO ENCONTRADO -->
+        <section
+            class="container secao escritor-nao-encontrado"
+            id="escritor-nao-encontrado"
+            hidden
+        >
+
+            <h1>Escritor não encontrado</h1>
+
+            <p>
+                Não conseguimos encontrar esse perfil.
+                Volte ao catálogo para conhecer outros escritores.
+            </p>
+
+            <a href="escritores.html" class="botao botao-principal">
+                Ver escritores
+            </a>
+
+        </section>
+
+
+        <!-- CTA CULTURAL -->
+        <section class="container secao escritor-cta">
+
+            <div>
+                <span class="sobretitulo">Literatura e memória</span>
+
+                <h2>Conhecer um autor é descobrir outras perspectivas.</h2>
+
+                <p>
+                    Continue explorando as obras, as culturas e as vozes
+                    que fazem parte da literatura brasileira.
+                </p>
+            </div>
+
+            <div class="escritor-cta-acoes">
+                <a href="obras.html" class="botao botao-principal">
+                    Explorar obras
+                </a>
+
+                <a href="cultura.html" class="botao botao-secundario">
+                    Cultura & Memória
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>Literatura, cultura e memória em um só lugar.</p>
+            </div>
+
+            <div class="rodape-links">
+
+                <div>
+                    <h3>Descubra</h3>
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura & Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+                </div>
+
+                <div>
+                    <h3>Sua jornada</h3>
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="container rodape-final">
+            <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+            <p>Histórias, culturas e memórias que nos conectam.</p>
+        </div>
+    </footer>
+<script src="../js/easter-eggs.js"></script>
+</body>
+</html>

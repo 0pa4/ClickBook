@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Escritores | ClickBook</title>
+
+    <meta
+        name="description"
+        content="Conheça escritores brasileiros, suas histórias e suas contribuições para a literatura e a cultura."
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/escritores.css">
+<link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/escritores.js" defer></script>
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+<nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+      <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+</nav>
+            <div class="cabecalho-acoes">
+                <a href="estante.html" class="botao-estante">
+                    Minha estante
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="navegacao-mobile"
+                >
+                    ☰
+                </button>
+            </div>
+
+        </div>
+
+       <nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+    
+</nav>
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="container secao escritores-hero">
+
+            <div class="escritores-hero-conteudo">
+                <span class="sobretitulo">Vozes que contam histórias</span>
+
+                <h1>Conheça quem <span>escreve o mundo.</span></h1>
+
+                <p>
+                    Descubra autores de diferentes épocas, regiões e culturas.
+                    Conheça suas trajetórias e as histórias que compartilham
+                    por meio da literatura.
+                </p>
+
+                <a href="#catalogo-escritores" class="botao botao-principal">
+                    Explorar escritores
+                </a>
+            </div>
+
+            <div class="escritores-hero-ilustracao" aria-hidden="true">
+                <div class="escritores-figura figura-um"></div>
+                <div class="escritores-figura figura-dois"></div>
+                <div class="escritores-figura figura-tres"></div>
+                <span class="escritores-aspas"></span>
+            </div>
+
+        </section>
+
+
+        <!-- DESTAQUES -->
+        <section class="container secao escritores-destaques">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="sobretitulo">Histórias que merecem ser conhecidas</span>
+                    <h2>Vozes em destaque</h2>
+                </div>
+            </div>
+
+            <div class="escritores-destaques-grid" id="escritores-destaque">
+                <!-- Os escritores em destaque serão inseridos pelo JavaScript. -->
+            </div>
+
+        </section>
+
+
+        <!-- CATÁLOGO -->
+        <section
+            class="container secao catalogo-escritores"
+            id="catalogo-escritores"
+        >
+
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="sobretitulo">Explore diferentes perspectivas</span>
+                    <h2>Todos os escritores</h2>
+                    <p>
+                        Pesquise um autor ou encontre novas vozes para conhecer.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- PESQUISA E FILTROS -->
+            <div class="escritores-ferramentas">
+
+                <div class="escritores-pesquisa">
+                    <label for="pesquisa-escritores">
+                        Pesquisar escritores
+                    </label>
+
+                    <div class="campo-pesquisa">
+                        <span aria-hidden="true">⌕</span>
+
+                        <input
+                            type="search"
+                            id="pesquisa-escritores"
+                            placeholder="Nome do escritor..."
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            id="limpar-pesquisa-escritores"
+                            aria-label="Limpar pesquisa"
+                        >
+                            ×
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="escritores-filtro">
+                    <label for="filtro-categoria-escritor">
+                        Categoria literária
+                    </label>
+
+                    <select id="filtro-categoria-escritor">
+                        <option value="">Todas as categorias</option>
+                        <option value="literatura-indigena">
+                            Literatura indígena
+                        </option>
+                        <option value="literatura-negra">
+                            Literatura negra
+                        </option>
+                        <option value="literatura-marginal">
+                            Literatura marginal e periférica
+                        </option>
+                        <option value="literatura-classica">
+                            Literatura clássica
+                        </option>
+                        <option value="literatura-regional">
+                            Literatura regional
+                        </option>
+                        <option value="literatura-contemporanea">
+                            Literatura contemporânea
+                        </option>
+                    </select>
+                </div>
+
+
+                <div class="escritores-filtro">
+                    <label for="ordenacao-escritores">
+                        Ordenar por
+                    </label>
+
+                    <select id="ordenacao-escritores">
+                        <option value="nome">Nome (A–Z)</option>
+                        <option value="nome-desc">Nome (Z–A)</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    class="botao botao-secundario"
+                    id="limpar-filtros-escritores"
+                >
+                    Limpar filtros
+                </button>
+
+            </div>
+
+
+            <!-- CATEGORIAS RÁPIDAS -->
+            <div class="escritores-categorias">
+
+                <button
+                    type="button"
+                    class="categoria-escritor ativa"
+                    data-categoria=""
+                >
+                    Todos
+                </button>
+
+                <button
+                    type="button"
+                    class="categoria-escritor"
+                    data-categoria="literatura-indigena"
+                >
+                    Indígenas
+                </button>
+
+                <button
+                    type="button"
+                    class="categoria-escritor"
+                    data-categoria="literatura-negra"
+                >
+                    Literatura negra
+                </button>
+
+                <button
+                    type="button"
+                    class="categoria-escritor"
+                    data-categoria="literatura-marginal"
+                >
+                    Periféricos
+                </button>
+
+                <button
+                    type="button"
+                    class="categoria-escritor"
+                    data-categoria="literatura-classica"
+                >
+                    Clássicos
+                </button>
+
+                <button
+                    type="button"
+                    class="categoria-escritor"
+                    data-categoria="literatura-regional"
+                >
+                    Regionais
+                </button>
+
+            </div>
+
+
+            <!-- RESULTADOS -->
+            <div class="escritores-resultados">
+                <p id="contagem-escritores">Carregando escritores...</p>
+            </div>
+
+
+            <!-- LISTA DINÂMICA -->
+            <div class="escritores-grid" id="lista-escritores">
+                <!-- Os cartões dos escritores serão inseridos pelo JavaScript. -->
+            </div>
+
+
+            <!-- NENHUM RESULTADO -->
+            <div class="escritores-vazio" id="escritores-vazio" hidden>
+
+                <div class="escritores-vazio-icone" aria-hidden="true">
+                    🔎
+                </div>
+
+                <h3>Nenhum escritor encontrado</h3>
+
+                <p>
+                    Tente pesquisar outro nome ou alterar os filtros.
+                </p>
+
+                <button
+                    type="button"
+                    class="botao botao-principal"
+                    id="ver-todos-escritores"
+                >
+                    Ver todos os escritores
+                </button>
+
+            </div>
+
+        </section>
+
+
+<!-- EASTER EGG: A CARTA PERDIDA -->
+<div class="carta-perdida-area">
+    <button
+        type="button"
+        class="carta-perdida"
+        data-easter-egg="carta"
+        data-easter-mensagem="Entre tantas histórias registradas, uma carta permaneceu esquecida. Ela não traz o nome de quem a escreveu, mas deixa um lembrete: toda voz merece ser ouvida, toda memória merece ser preservada e toda história merece encontrar alguém disposto a conhecê-la. Algumas mensagens atravessam o tempo para finalmente serem encontradas. ✉️"
+        aria-label="Investigar uma carta perdida"
+        title="Parece que alguém deixou algo por aqui..."
+    >
+        <span class="carta-perdida-selo" aria-hidden="true">✉</span>
+    </button>
+    <span class="carta-perdida-dica">Uma mensagem foi esquecida por aqui...</span>
+</div>
+
+        <!-- CULTURA E REPRESENTATIVIDADE -->
+        <section class="container secao escritores-cultura">
+
+            <div class="escritores-cultura-conteudo">
+                <span class="sobretitulo">Literatura além das páginas</span>
+
+                <h2>Muitas vozes. Muitas histórias. Muitas culturas.</h2>
+
+                <p>
+                    A literatura brasileira é formada por diferentes povos,
+                    experiências e formas de enxergar o mundo. Conhecer
+                    seus escritores também é conhecer a história, a memória
+                    e a diversidade do Brasil.
+                </p>
+
+                <a href="cultura.html" class="botao botao-principal">
+                    Explorar culturas
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+        <section class="container secao escritores-cta">
+
+            <div>
+                <span class="sobretitulo">Sua próxima leitura começa aqui</span>
+                <h2>Descubra uma nova história.</h2>
+                <p>
+                    Encontre obras de diferentes autores e adicione
+                    seus favoritos à sua estante.
+                </p>
+            </div>
+
+            <a href="obras.html" class="botao botao-principal">
+                Explorar obras
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>Literatura, cultura e memória em um só lugar.</p>
+            </div>
+
+            <div class="rodape-links">
+
+                <div>
+                    <h3>Descubra</h3>
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura & Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+                </div>
+
+                <div>
+                    <h3>Sua jornada</h3>
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="container rodape-final">
+            <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+            <p>Histórias, culturas e memórias que nos conectam.</p>
+        </div>
+    </footer>
+<script src="../js/easter-eggs.js"></script>
+</body>
+</html>

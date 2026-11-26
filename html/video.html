@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Assista a vídeos sobre obras literárias e entrevistas com professores no ClickBook.">
+
+    <meta name="theme-color" content="#faf8f4">
+
+    <title>Vídeos | ClickBook</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/video.css">
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+   
+<!-- CABEÇALHO -->
+<header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+
+        <a href="index.html" class="logo" aria-label="ClickBook - Página inicial">
+            <span class="logo-icone">C</span>
+            <span>Click<span class="logo-destaque">Book</span></span>
+        </a>
+
+        <nav class="navegacao" aria-label="Navegação principal">
+            <a href="index.html" class="nav-link">Início</a>
+            <a href="obras.html" class="nav-link">Obras</a>
+            <a href="escritores.html" class="nav-link">Escritores</a>
+            <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+            <a href="engrama.html" class="nav-link">Engrama</a>
+            <a href="bookmatch.html" class="nav-link">BookMatch</a>
+            <a href="video.html" class="nav-link ativo">Vídeos</a>
+        </nav>
+
+        <div class="cabecalho-acoes">
+            <a href="estante.html" class="botao-estante">
+                Minha estante
+            </a>
+
+            <button
+                class="menu-mobile"
+                id="menu-mobile"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="navegacao-mobile"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+    </div>
+
+    <nav
+        class="navegacao-mobile"
+        id="navegacao-mobile"
+        aria-label="Navegação para celular"
+        hidden
+    >
+        <a href="index.html">Início</a>
+        <a href="obras.html">Obras</a>
+        <a href="escritores.html">Escritores</a>
+        <a href="cultura.html">Cultura & Memória</a>
+        <a href="engrama.html">Engrama</a>
+        <a href="estante.html">Minha estante</a>
+        <a href="bookmatch.html">BookMatch</a>
+        <a href="perfil.html">Meu perfil</a>
+        <a href="video.html">Vídeos</a>
+    </nav>
+</header>
+
+
+    <main>
+
+        <section class="video-hero">
+            <div class="video-hero-conteudo">
+                <span class="video-etiqueta">CLICKBOOK · MULTIMÍDIA</span>
+
+                <h1>Histórias que também <em>ganham voz.</em></h1>
+
+                <p>
+                    Explore obras literárias, conheça diferentes perspectivas
+                    e acompanhe conversas que aproximam a literatura da educação.
+                </p>
+
+                <a href="#catalogo-videos" class="video-hero-botao">
+                    Explorar vídeos <span>↓</span>
+                </a>
+            </div>
+
+            <div class="video-hero-decoracao" aria-hidden="true">
+                <span>“</span>
+                <p>Uma história pode ser lida, ouvida e compartilhada.</p>
+            </div>
+        </section>
+
+        <section class="video-player-section" id="player-section">
+
+            <div class="video-section-titulo">
+                <span class="video-subtitulo">EM DESTAQUE</span>
+                <h2>Assista agora</h2>
+            </div>
+
+            <div class="video-player-layout">
+
+                <div class="video-player">
+                    <video id="video-principal" controls preload="metadata" playsinline>
+                        <source src="../imgs/videos/A%20Verdade%20que%20Liberta.mp4" type="video/mp4">
+                        Seu navegador não suporta a reprodução de vídeos.
+                    </video>
+                </div>
+
+                <div class="video-player-info">
+                    <span class="video-categoria" id="video-categoria">OBRA LITERÁRIA</span>
+
+                    <h3 id="video-titulo">A Verdade que Liberta</h3>
+
+                    <p id="video-descricao">
+                        Conheça mais sobre esta obra e suas reflexões.
+                    </p>
+
+                    <div class="video-player-detalhe">
+                        <span>CLICKBOOK</span>
+                        <span>•</span>
+                        <span>Literatura e cultura</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="video-catalogo" id="catalogo-videos">
+
+            <div class="video-section-titulo">
+                <span class="video-subtitulo">NOSSO ACERVO</span>
+                <h2>Explore os vídeos</h2>
+                <p>Escolha um conteúdo e dê o play na sua próxima descoberta.</p>
+            </div>
+
+            <div class="video-filtros">
+                <button class="video-filtro ativo" data-filtro="todos">Todos</button>
+                <button class="video-filtro" data-filtro="obras">Obras literárias</button>
+                <button class="video-filtro" data-filtro="entrevistas">Entrevistas</button>
+            </div>
+
+            <div class="video-grid" id="video-grid">
+
+                <!-- Os cards serão inseridos pelo JavaScript -->
+
+            </div>
+
+        </section>
+
+        <section class="video-final">
+            <span>CLICKBOOK</span>
+            <h2>A literatura vai muito além das páginas.</h2>
+            <p>Conhecimento, memória e cultura também podem ser compartilhados em vídeo.</p>
+            <a href="obras.html">Continue explorando o catálogo →</a>
+        </section>
+
+    </main>
+
+    
+<footer class="rodape">
+    <div class="container rodape-conteudo">
+
+        <div class="rodape-marca">
+            <a href="index.html" class="logo">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+
+            <p>Literatura, cultura e memória em um só lugar.</p>
+        </div>
+
+        <div class="rodape-links">
+            <div>
+                <h3>Descubra</h3>
+                <a href="obras.html">Obras</a>
+                <a href="escritores.html">Escritores</a>
+                <a href="cultura.html">Cultura & Memória</a>
+                <a href="video.html">Vídeos</a>
+            </div>
+
+            <div>
+                <h3>Sua jornada</h3>
+                <a href="estante.html">Minha estante</a>
+                <a href="bookmatch.html">BookMatch</a>
+                <a href="perfil.html">Meu perfil</a>
+                <a href="conquistas.html">Conquistas</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container rodape-final">
+        <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+        <p>Histórias, culturas e memórias que nos conectam.</p>
+    </div>
+</footer>
+
+    <script src="../js/main.js"></script>
+<script src="../js/video.js"></script>
+<script src="../js/easter-eggs.js"></script>
+</body>
+
+</html>

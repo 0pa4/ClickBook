@@ -1,0 +1,1789 @@
+/* ========================================
+   CLICKBOOK — BOOKMATCH
+   Quiz de afinidade literária
+   Arquivo: css/bookmatch.css
+   ======================================== */
+
+/* Apresentação */
+
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+
+.bookmatch-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 0 55px;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(217, 155, 89, 0.15),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 5% 90%,
+            rgba(49, 91, 73, 0.07),
+            transparent 35%
+        ),
+        var(--fundo);
+}
+
+.bookmatch-hero-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+    align-items: center;
+    gap: 50px;
+}
+
+.bookmatch-hero-texto {
+    min-width: 0;
+}
+
+.bookmatch-hero h1 {
+    max-width: 650px;
+    margin: 14px 0 20px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.bookmatch-hero h1 span {
+    color: var(--primaria);
+    font-style: italic;
+}
+
+.bookmatch-hero p {
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.bookmatch-hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* Mascote bibliotecário */
+
+.bookmatch-mascote-area {
+    position: relative;
+    min-height: 330px;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+.bookmatch-mascote-circulo {
+    position: absolute;
+    z-index: -1;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(49, 91, 73, 0.15);
+    border-radius: 50%;
+    background: rgba(227, 236, 229, 0.45);
+    box-shadow: 0 0 0 22px rgba(49, 91, 73, 0.025);
+}
+
+.bookmatch-mascote {
+    position: relative;
+    width: 180px;
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 45% 45% 35% 35%;
+    background: var(--superficie);
+    box-shadow: 0 20px 45px rgba(35, 69, 53, 0.12);
+    text-align: center;
+    animation: mascote-flutuar 4s ease-in-out infinite;
+}
+
+.bookmatch-mascote-icone {
+    font-size: 72px;
+    line-height: 1;
+}
+
+.bookmatch-mascote-nome {
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.bookmatch-mascote-fala {
+    position: absolute;
+    top: 10px;
+    right: -35px;
+    max-width: 175px;
+    padding: 13px 15px;
+    border: 1px solid var(--borda);
+    border-radius: 14px 14px 3px 14px;
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@keyframes mascote-flutuar {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Introdução do quiz */
+
+.bookmatch-introducao {
+    padding: 45px 0 25px;
+}
+
+.bookmatch-introducao h2 {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 3vw, 38px);
+}
+
+.bookmatch-introducao p {
+    max-width: 650px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Área do questionário */
+
+.bookmatch-quiz {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background: var(--superficie);
+    box-shadow: 0 15px 45px rgba(37, 47, 37, 0.05);
+}
+
+.bookmatch-quiz-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.bookmatch-etapa {
+    color: var(--primaria);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.bookmatch-contagem {
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+/* Progresso */
+
+.bookmatch-progresso {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 35px;
+    border-radius: 20px;
+    background: var(--superficie-suave);
+}
+
+.bookmatch-progresso-barra {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        var(--primaria),
+        #789779
+    );
+    transition: width 0.35s ease;
+}
+
+/* Pergunta */
+
+.bookmatch-pergunta {
+    margin-bottom: 28px;
+}
+
+.bookmatch-pergunta h2 {
+    max-width: 680px;
+    margin-bottom: 12px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.3;
+}
+
+.bookmatch-pergunta p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Opções */
+
+.bookmatch-opcoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.bookmatch-opcao {
+    position: relative;
+    min-width: 0;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+    color: var(--texto);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.bookmatch-opcao:hover {
+    transform: translateY(-2px);
+    border-color: #b9cdbb;
+    box-shadow: 0 7px 20px rgba(35, 69, 53, 0.06);
+}
+
+.bookmatch-opcao.ativo,
+.bookmatch-opcao[aria-pressed="true"],
+.bookmatch-opcao.selecionado {
+    border-color: var(--primaria);
+    background: var(--primaria-clara);
+    box-shadow: inset 0 0 0 1px var(--primaria);
+}
+
+.bookmatch-opcao-icone {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--superficie-suave);
+    font-size: 22px;
+}
+
+.bookmatch-opcao.ativo .bookmatch-opcao-icone,
+.bookmatch-opcao.selecionado .bookmatch-opcao-icone {
+    background: white;
+}
+
+.bookmatch-opcao-texto {
+    min-width: 0;
+}
+
+.bookmatch-opcao-texto strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.bookmatch-opcao-texto span {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Navegação do quiz */
+
+.bookmatch-navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borda);
+}
+
+.bookmatch-navegacao .botao {
+    min-width: 130px;
+}
+
+.bookmatch-navegacao .botao:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Avisos */
+
+.bookmatch-aviso {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: var(--raio-pequeno);
+    background: var(--destaque-claro);
+    color: #80501f;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Resultado */
+
+.bookmatch-resultado {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 45px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(217, 155, 89, 0.1),
+            transparent 30%
+        ),
+        var(--superficie);
+    box-shadow: var(--sombra);
+}
+
+.bookmatch-resultado-topo {
+    text-align: center;
+}
+
+.bookmatch-resultado-selo {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 13px;
+    border: 1px solid #d5e2d7;
+    border-radius: 30px;
+    background: var(--primaria-clara);
+    color: var(--primaria);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.bookmatch-resultado h2 {
+    margin-bottom: 12px;
+    font-size: clamp(31px, 4vw, 46px);
+}
+
+.bookmatch-resultado-descricao {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Características do perfil */
+
+.bookmatch-caracteristicas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: 25px 0;
+}
+
+.bookmatch-caracteristicas span {
+    padding: 9px 13px;
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+    background: var(--fundo);
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+/* Recomendações */
+
+.bookmatch-recomendacoes {
+    margin-top: 45px;
+    padding-top: 35px;
+    border-top: 1px solid var(--borda);
+}
+
+.bookmatch-recomendacoes h3 {
+    margin-bottom: 10px;
+    font-family: var(--fonte-titulo);
+    font-size: 27px;
+}
+
+.bookmatch-recomendacoes > p {
+    margin-bottom: 25px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.bookmatch-recomendacoes .obras-grid {
+    align-items: stretch;
+}
+
+/* Ações do resultado */
+
+.bookmatch-resultado-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+/* Estado inicial ou carregamento */
+
+.bookmatch-carregando,
+.bookmatch-inicial {
+    padding: 45px 25px;
+    border: 1px dashed var(--borda);
+    border-radius: var(--raio-grande);
+    background: var(--superficie);
+    text-align: center;
+}
+
+.bookmatch-inicial h2,
+.bookmatch-carregando h2 {
+    margin-bottom: 12px;
+    font-family: var(--fonte-titulo);
+    font-size: 28px;
+}
+
+.bookmatch-inicial p,
+.bookmatch-carregando p {
+    max-width: 520px;
+    margin: 0 auto 22px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Rodapé do quiz */
+
+.bookmatch-nota {
+    max-width: 700px;
+    margin: 25px auto 0;
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .bookmatch-hero-conteudo {
+        gap: 25px;
+    }
+
+    .bookmatch-mascote-fala {
+        right: -15px;
+    }
+
+    .bookmatch-quiz {
+        padding: 28px;
+    }
+
+    .bookmatch-resultado {
+        padding: 32px;
+    }
+}
+
+/* Celular */
+
+@media (max-width: 650px) {
+    .bookmatch-hero {
+        padding: 45px 0 35px;
+    }
+
+    .bookmatch-hero-conteudo {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .bookmatch-hero h1 {
+        font-size: clamp(38px, 9vw, 49px);
+    }
+
+    .bookmatch-mascote-area {
+        min-height: 270px;
+    }
+
+    .bookmatch-mascote-circulo {
+        width: 220px;
+        height: 220px;
+    }
+
+    .bookmatch-mascote {
+        width: 150px;
+        min-height: 165px;
+    }
+
+    .bookmatch-mascote-icone {
+        font-size: 58px;
+    }
+
+    .bookmatch-mascote-fala {
+        right: 0;
+        max-width: 150px;
+    }
+
+    .bookmatch-introducao {
+        padding: 35px 0 20px;
+    }
+
+    .bookmatch-quiz {
+        padding: 22px 17px;
+        border-radius: var(--raio-medio);
+    }
+
+    .bookmatch-progresso {
+        margin-bottom: 27px;
+    }
+
+    .bookmatch-opcoes {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .bookmatch-opcao {
+        min-height: 72px;
+        padding: 14px;
+    }
+
+    .bookmatch-navegacao {
+        gap: 10px;
+    }
+
+    .bookmatch-navegacao .botao {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .bookmatch-resultado {
+        padding: 25px 17px;
+    }
+
+    .bookmatch-resultado-acoes {
+        flex-direction: column;
+    }
+
+    .bookmatch-resultado-acoes .botao {
+        width: 100%;
+    }
+}
+
+/* Celulares pequenos */
+
+@media (max-width: 380px) {
+    .bookmatch-hero h1 {
+        font-size: 35px;
+    }
+
+    .bookmatch-mascote-fala {
+        right: -5px;
+        max-width: 130px;
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .bookmatch-quiz {
+        padding: 18px 13px;
+    }
+
+    .bookmatch-pergunta h2 {
+        font-size: 24px;
+    }
+
+    .bookmatch-opcao {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .bookmatch-opcao-icone {
+        width: 37px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .bookmatch-resultado {
+        padding: 22px 13px;
+    }
+}
+
+/* Acessibilidade */
+
+.bookmatch-opcao:focus-visible,
+.bookmatch-navegacao .botao:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bookmatch-mascote,
+    .bookmatch-opcao,
+    .bookmatch-progresso-barra {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* ========================================
+   CLICKBOOK — BOOKMATCH
+   AJUSTES DE INTEGRAÇÃO COM O HTML
+   ======================================== */
+
+
+/* ========================================
+   INFORMAÇÕES DA APRESENTAÇÃO
+======================================== */
+
+.bookmatch-informacoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.bookmatch-informacoes span {
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.bookmatch-informacoes strong {
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    margin-right: 4px;
+}
+
+.bookmatch-observacao {
+    margin-top: 15px;
+    color: var(--texto-suave);
+    font-size: 11px !important;
+}
+
+
+/* ========================================
+   ILUSTRAÇÃO DA APRESENTAÇÃO
+======================================== */
+
+.bookmatch-ilustracao {
+    position: relative;
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.bookmatch-ilustracao::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: rgba(49, 91, 73, 0.08);
+    box-shadow: 0 0 0 25px rgba(49, 91, 73, 0.025);
+}
+
+.livro-ilustracao {
+    position: absolute;
+    width: 125px;
+    height: 175px;
+    border: 5px solid rgba(35, 69, 53, 0.15);
+    border-radius: 7px 13px 13px 7px;
+    box-shadow: 8px 12px 25px rgba(35, 69, 53, 0.15);
+}
+
+.livro-ilustracao-um {
+    z-index: 1;
+    transform: translate(-65px, 10px) rotate(-17deg);
+    background: #315b49;
+}
+
+.livro-ilustracao-dois {
+    z-index: 2;
+    transform: translate(25px, -10px) rotate(12deg);
+    background: #d99b59;
+}
+
+.livro-ilustracao-tres {
+    z-index: 3;
+    transform: translate(75px, 25px) rotate(25deg);
+    background: #e7e2d9;
+}
+
+.bookmatch-simbolo {
+    position: absolute;
+    z-index: 4;
+    top: 35px;
+    right: 65px;
+    color: var(--destaque);
+    font-size: 55px;
+    animation: simbolo-flutuar 4s ease-in-out infinite;
+}
+
+@keyframes simbolo-flutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(12deg);
+    }
+}
+
+
+/* ========================================
+   ETAPAS DA INTRODUÇÃO
+======================================== */
+
+.bookmatch-etapas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.etapa-card {
+    min-width: 0;
+    padding: 25px 21px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.etapa-card:hover {
+    transform: translateY(-5px);
+    border-color: #b9cdbb;
+    box-shadow: 0 12px 25px rgba(35, 69, 53, 0.07);
+}
+
+.etapa-numero {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--destaque);
+    font-family: var(--fonte-titulo);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.etapa-card h3 {
+    margin-bottom: 10px;
+    color: var(--texto);
+    font-family: var(--fonte-titulo);
+    font-size: 19px;
+}
+
+.etapa-card p {
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   CABEÇALHO DO QUIZ
+======================================== */
+
+.quiz-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.quiz-sair {
+    color: var(--texto-suave);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.quiz-sair:hover {
+    color: var(--primaria);
+}
+
+#quiz-etapa {
+    color: var(--primaria);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   BARRA DE PROGRESSO
+======================================== */
+
+.quiz-progresso-container {
+    margin-bottom: 35px;
+}
+
+.quiz-progresso-informacoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+#quiz-progresso-percentual {
+    color: var(--primaria);
+    font-weight: 700;
+}
+
+.quiz-progresso-trilho {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 30px;
+    background: var(--superficie-suave);
+}
+
+.quiz-progresso-barra {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        var(--primaria),
+        #789779
+    );
+    transition: width 0.35s ease;
+}
+
+
+/* ========================================
+   PERGUNTAS
+======================================== */
+
+.quiz-pergunta-cabecalho {
+    margin-bottom: 28px;
+}
+
+.quiz-pergunta-cabecalho h2 {
+    max-width: 680px;
+    margin: 12px 0;
+    color: var(--texto);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.3;
+}
+
+.quiz-pergunta-cabecalho p {
+    max-width: 650px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.quiz-opcoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.quiz-opcao {
+    position: relative;
+    min-width: 0;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+    color: var(--texto);
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quiz-opcao:hover {
+    transform: translateY(-2px);
+    border-color: #b9cdbb;
+    box-shadow: 0 7px 20px rgba(35, 69, 53, 0.06);
+}
+
+.quiz-opcao.selecionado {
+    border-color: var(--primaria);
+    background: var(--primaria-clara);
+    box-shadow: inset 0 0 0 1px var(--primaria);
+}
+
+.quiz-opcao:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 3px;
+}
+
+.quiz-opcao:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* ========================================
+   NAVEGAÇÃO
+======================================== */
+
+.quiz-navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borda);
+}
+
+.quiz-navegacao .botao {
+    min-width: 130px;
+}
+
+.quiz-navegacao .botao:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.quiz-aviso {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: var(--raio-medio);
+    background: rgba(217, 155, 89, 0.14);
+    color: #80501f;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   GATO BIBLIOTECÁRIO
+======================================== */
+
+.gato-bibliotecario,
+.resultado-mascote {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 35px;
+    padding: 20px 23px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background: var(--fundo);
+}
+
+.gato-avatar {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primaria-clara);
+    font-size: 43px;
+}
+
+.gato-dialogo h3,
+.resultado-mascote h3 {
+    margin-bottom: 7px;
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+}
+
+.gato-dialogo p,
+.resultado-mascote p {
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   CABEÇALHO DO RESULTADO
+======================================== */
+
+.resultado-cabecalho {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.resultado-cabecalho h1 {
+    margin: 12px 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(32px, 4vw, 46px);
+}
+
+.resultado-cabecalho p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   CARTÃO DO PERFIL PRINCIPAL
+======================================== */
+
+.resultado-perfil {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 30px 0;
+    padding: 30px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(217, 155, 89, 0.12),
+            transparent 40%
+        ),
+        var(--fundo);
+}
+
+.resultado-ilustracao {
+    width: 115px;
+    height: 115px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 30px;
+    background: var(--primaria-clara);
+    color: var(--primaria);
+    font-size: 55px;
+}
+
+.resultado-identificacao {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--texto-suave);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.resultado-perfil-conteudo h2 {
+    margin-bottom: 10px;
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(25px, 3vw, 34px);
+}
+
+.resultado-perfil-conteudo p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   PERFIL SECUNDÁRIO
+======================================== */
+
+.bookmatch-perfil-secundario {
+    margin: 20px 0 35px;
+    padding: 23px 25px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--destaque);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+}
+
+.bookmatch-perfil-secundario h3 {
+    margin-bottom: 8px;
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+}
+
+.bookmatch-perfil-secundario p {
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   SEÇÕES DO RESULTADO
+======================================== */
+
+.resultado-secao {
+    margin-top: 45px;
+}
+
+.resultado-secao .secao-cabecalho {
+    margin-bottom: 22px;
+}
+
+.resultado-secao .secao-cabecalho h2 {
+    margin: 10px 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(25px, 3vw, 32px);
+}
+
+.resultado-secao .secao-cabecalho p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   ETIQUETAS DE GÊNEROS E TEMAS
+======================================== */
+
+.resultado-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.resultado-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 15px;
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+    background: var(--fundo);
+    color: var(--primaria);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   RECOMENDAÇÕES DE OBRAS
+======================================== */
+
+.resultado-obras {
+    margin: 25px 0;
+}
+
+.bookmatch-livro-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: var(--superficie);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.bookmatch-livro-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(35, 69, 53, 0.09);
+}
+
+.bookmatch-livro-card a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.bookmatch-livro-capa {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background: var(--superficie-suave);
+}
+
+.bookmatch-livro-capa img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.bookmatch-livro-sem-capa {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: 45px;
+}
+
+.bookmatch-livro-info {
+    padding: 18px;
+}
+
+.bookmatch-livro-info h3 {
+    margin-bottom: 7px;
+    color: var(--texto);
+    font-family: var(--fonte-titulo);
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.bookmatch-livro-info p {
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.resultado-sem-obras {
+    margin: 20px 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   MASCOTE NO RESULTADO
+======================================== */
+
+.resultado-mascote {
+    margin-top: 45px;
+    background: var(--primaria-clara);
+    border-color: rgba(49, 91, 73, 0.15);
+}
+
+.resultado-mascote .gato-avatar {
+    background: var(--superficie);
+}
+
+
+/* ========================================
+   OBSERVAÇÃO E AÇÕES FINAIS
+======================================== */
+
+.resultado-observacao {
+    max-width: 700px;
+    margin: 25px auto;
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.resultado-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .bookmatch-etapas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .bookmatch-ilustracao {
+        min-height: 270px;
+    }
+
+    .bookmatch-ilustracao::before {
+        width: 220px;
+        height: 220px;
+    }
+
+    .livro-ilustracao {
+        width: 100px;
+        height: 145px;
+    }
+
+    .bookmatch-simbolo {
+        top: 20px;
+        right: 35px;
+        font-size: 42px;
+    }
+
+    .bookmatch-informacoes {
+        gap: 15px;
+    }
+
+    .bookmatch-etapas {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .etapa-card {
+        padding: 20px;
+    }
+
+    .etapa-numero {
+        margin-bottom: 10px;
+    }
+
+    .quiz-opcoes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .quiz-navegacao .botao {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .gato-bibliotecario,
+    .resultado-mascote {
+        align-items: flex-start;
+        gap: 13px;
+        padding: 17px;
+    }
+
+    .gato-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 33px;
+    }
+
+    .resultado-perfil {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 23px;
+    }
+
+    .resultado-ilustracao {
+        width: 85px;
+        height: 85px;
+        font-size: 42px;
+    }
+
+    .resultado-acoes {
+        flex-direction: column;
+    }
+
+    .resultado-acoes .botao {
+        width: 100%;
+        text-align: center;
+    }
+
+    .bookmatch-livro-capa {
+        height: 210px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .bookmatch-informacoes {
+        gap: 10px;
+    }
+
+    .bookmatch-informacoes span {
+        font-size: 10px;
+    }
+
+    .bookmatch-informacoes strong {
+        font-size: 19px;
+    }
+
+    .quiz-pergunta-cabecalho h2 {
+        font-size: 24px;
+    }
+
+    .gato-bibliotecario,
+    .resultado-mascote {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bookmatch-simbolo,
+    .etapa-card,
+    .bookmatch-livro-card,
+    .quiz-opcao {
+        animation: none;
+        transition: none;
+    }
+
+}
+
+/* ========================================
+   CLICKBOOK — GATO BIBLIOTECÁRIO
+   Mascote flutuante e pixelado
+======================================== */
+
+.gato-bibliotecario {
+    position: fixed;
+    right: 25px;
+    bottom: 20px;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 12px;
+
+    width: 230px;
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    pointer-events: none;
+}
+
+/* Personagem */
+
+.gato-personagem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 180px;
+    min-height: 155px;
+
+    animation: gato-respirar 3.5s ease-in-out infinite;
+}
+
+/* Imagem do gato */
+
+.gato-avatar {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: 180px;
+
+    object-fit: contain;
+    object-position: center;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+
+    filter: drop-shadow(0 8px 8px rgba(35, 69, 53, 0.12));
+
+    transition: opacity 0.15s ease;
+}
+
+/* Balão de fala */
+
+.gato-dialogo {
+    position: relative;
+
+    width: 100%;
+    min-height: 95px;
+
+    padding: 15px 16px;
+
+    background: #fffdf5;
+    color: #234535;
+
+    border: 3px solid #234535;
+
+    box-shadow:
+        4px 0 #234535,
+        -4px 0 #234535,
+        0 4px #234535,
+        0 -4px #234535,
+        4px 4px #234535,
+        -4px 4px #234535;
+
+    image-rendering: pixelated;
+}
+
+/* Pontinha pixelada do balão */
+
+.gato-dialogo::after {
+    content: "";
+
+    position: absolute;
+    bottom: -13px;
+    right: 35px;
+
+    width: 15px;
+    height: 13px;
+
+    background: #fffdf5;
+
+    border-right: 3px solid #234535;
+    border-bottom: 3px solid #234535;
+
+    transform: skewY(35deg);
+}
+
+/* Nome do personagem */
+
+.gato-dialogo-nome {
+    display: block;
+
+    margin-bottom: 11px;
+
+    color: #315b49;
+
+    font-family: 'Silkscreen', monospace;
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1.5;
+}
+
+/* Texto da conversa */
+
+.gato-dialogo p {
+    min-height: 36px;
+    margin: 0;
+
+    color: #3c493f;
+
+    font-family: 'Silkscreen', monospace;
+    font-size: 9px;
+
+    line-height: 1.9;
+    letter-spacing: -0.3px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Cursor de digitação */
+
+.gato-dialogo p.digitando::after {
+    content: "▋";
+    display: inline-block;
+
+    margin-left: 3px;
+
+    color: #315b49;
+
+    animation: gato-cursor 0.7s steps(2, start) infinite;
+}
+
+/* Movimento suave enquanto está parado */
+
+@keyframes gato-respirar {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-6px) scale(1.015);
+    }
+}
+
+/* Cursor piscando */
+
+@keyframes gato-cursor {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* Animação de entrada da fala */
+
+.gato-bibliotecario.falando .gato-dialogo {
+    animation: gato-fala-entrada 0.25s steps(3, end);
+}
+
+@keyframes gato-fala-entrada {
+    from {
+        opacity: 0.5;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estado de resultado */
+
+.gato-bibliotecario.bookmatch-mascote-feliz .gato-personagem {
+    animation: gato-feliz 0.7s ease-in-out;
+}
+
+@keyframes gato-feliz {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-12px) rotate(-4deg);
+    }
+
+    60% {
+        transform: translateY(-5px) rotate(4deg);
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+    .gato-bibliotecario {
+        right: 12px;
+        bottom: 15px;
+        width: 195px;
+    }
+
+    .gato-personagem {
+        width: 145px;
+        min-height: 125px;
+    }
+
+    .gato-dialogo {
+        padding: 12px;
+    }
+
+    .gato-dialogo p {
+        font-size: 8px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 650px) {
+    .gato-bibliotecario {
+        right: 8px;
+        bottom: 8px;
+
+        width: 165px;
+        gap: 7px;
+    }
+
+    .gato-personagem {
+        width: 115px;
+        min-height: 100px;
+    }
+
+    .gato-avatar {
+        max-height: 120px;
+    }
+
+    .gato-dialogo {
+        min-height: 75px;
+        padding: 10px;
+        border-width: 2px;
+
+        box-shadow:
+            3px 0 #234535,
+            -3px 0 #234535,
+            0 3px #234535,
+            0 -3px #234535,
+            3px 3px #234535,
+            -3px 3px #234535;
+    }
+
+    .gato-dialogo-nome {
+        margin-bottom: 6px;
+        font-size: 8px;
+    }
+
+    .gato-dialogo p {
+        min-height: 28px;
+        font-size: 7px;
+        line-height: 1.8;
+    }
+
+    .gato-dialogo::after {
+        right: 25px;
+    }
+}
+
+/* Celulares pequenos */
+
+@media (max-width: 380px) {
+    .gato-bibliotecario {
+        right: 5px;
+        bottom: 5px;
+        width: 145px;
+    }
+
+    .gato-personagem {
+        width: 100px;
+        min-height: 85px;
+    }
+
+    .gato-dialogo {
+        padding: 8px;
+    }
+
+    .gato-dialogo-nome {
+        font-size: 7px;
+    }
+
+    .gato-dialogo p {
+        font-size: 6px;
+    }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+    .gato-personagem,
+    .gato-bibliotecario,
+    .gato-dialogo,
+    .gato-dialogo p::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* GATO — ESTADO DE CONVERSA */
+
+.gato-bibliotecario.falando .gato-personagem {
+    animation-duration: 5s;
+}
+
+.gato-bibliotecario.falando .gato-avatar {
+    filter: drop-shadow(0 8px 10px rgba(35, 69, 53, 0.18));
+}
+
+/* Evita movimentos excessivos em telas pequenas */
+
+@media (max-width: 650px) {
+    .gato-dialogo {
+        overflow-wrap: break-word;
+    }
+}

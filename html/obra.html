@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalhes da obra | ClickBook</title>
+
+    <meta
+        name="description"
+        content="Conheça a história, o autor e os detalhes desta obra no ClickBook."
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/obra.css">
+<link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/obra.js" defer></script>
+    <script src="../js/animacoes.js" defer></script>
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+
+    <nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+    <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+</nav>
+
+            <div class="cabecalho-acoes">
+                <a href="estante.html" class="botao-estante">
+                    Minha estante
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="navegacao-mobile"
+                >
+                    ☰
+                </button>
+            </div>
+
+        </div>
+<nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+</nav>
+    </header>
+
+
+    <main>
+
+        <!-- CAMINHO DA PÁGINA -->
+        <section class="container caminho-pagina">
+            <a href="index.html">Início</a>
+            <span>/</span>
+            <a href="obras.html">Obras</a>
+            <span>/</span>
+            <span id="breadcrumb-titulo">Detalhes da obra</span>
+        </section>
+
+
+        <!-- DETALHES PRINCIPAIS -->
+        <section class="container secao detalhe-obra" id="detalhe-obra">
+
+            <div class="obra-detalhe-capa" id="obra-capa-container">
+                <img
+                    src=""
+                    alt="Capa do livro"
+                    id="obra-capa"
+                >
+            </div>
+
+            <div class="obra-detalhe-conteudo">
+
+                <div class="obra-generos" id="obra-generos">
+                    <span>Carregando informações...</span>
+                </div>
+
+                <h1 id="obra-titulo">Carregando obra...</h1>
+
+                <p class="obra-autor">
+                    Escrito por
+                    <a href="escritores.html" id="obra-autor-link">
+                        <span id="obra-autor">Carregando autor...</span>
+                    </a>
+                </p>
+
+                <div class="obra-informacoes">
+
+                    <div class="obra-informacao">
+                        <span class="informacao-icone">📅</span>
+                        <div>
+                            <span class="informacao-titulo">Ano de publicação</span>
+                            <p id="obra-ano">Não informado</p>
+                        </div>
+                    </div>
+
+                    <div class="obra-informacao">
+                        <span class="informacao-icone">🏢</span>
+                        <div>
+                            <span class="informacao-titulo">Editora</span>
+                            <p id="obra-editora">Não informada</p>
+                        </div>
+                    </div>
+
+                    <div class="obra-informacao">
+                        <span class="informacao-icone">📖</span>
+                        <div>
+                            <span class="informacao-titulo">Número de páginas</span>
+                            <p id="obra-paginas">Não informado</p>
+                        </div>
+                    </div>
+
+                    <div class="obra-informacao">
+                        <span class="informacao-icone">🔖</span>
+                        <div>
+                            <span class="informacao-titulo">ISBN</span>
+                            <p id="obra-isbn">Não informado</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="obra-detalhe-acoes">
+
+                    <button
+                        type="button"
+                        class="botao botao-principal"
+                        id="botao-quero-ler"
+                        data-status="quero-ler"
+                    >
+                        + Quero ler
+                    </button>
+
+                    <button
+                        type="button"
+                        class="botao botao-secundario"
+                        id="botao-lendo"
+                        data-status="lendo"
+                    >
+                        Estou lendo
+                    </button>
+
+                    <button
+                        type="button"
+                        class="botao botao-secundario"
+                        id="botao-ja-li"
+                        data-status="lido"
+                    >
+                        Já li
+                    </button>
+
+                    <button
+                        type="button"
+                        class="botao-favorito"
+                        id="botao-favorito"
+                        aria-pressed="false"
+                    >
+                        ♡ Favoritar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SINOPSE -->
+        <section class="container secao secao-sinopse">
+
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Conheça a história</span>
+                <h2>Sobre a obra</h2>
+            </div>
+
+            <div class="obra-sinopse">
+                <p id="obra-sinopse-texto">
+                    A sinopse desta obra aparecerá aqui.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- SOBRE O ESCRITOR -->
+        <section
+            class="container secao secao-sobre-autor"
+            id="secao-sobre-autor"
+            hidden
+        >
+
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Por trás da história</span>
+                <h2>Sobre o escritor</h2>
+            </div>
+
+            <div class="obra-sobre-autor">
+
+                <div class="obra-autor-apresentacao">
+
+                    <img
+                        src=""
+                        alt=""
+                        id="obra-autor-foto"
+                        hidden
+                    >
+
+                    <div class="obra-autor-texto">
+                        <h3 id="obra-autor-nome"></h3>
+                        <p id="obra-biografia-autor"></p>
+
+                        <a
+                            href="escritores.html"
+                            id="botao-conhecer-autor"
+                            class="botao botao-secundario"
+                        >
+                            Conhecer escritor
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTEXTO HISTÓRICO -->
+        <section
+            class="container secao obra-conteudo-extra"
+            id="secao-contexto"
+            hidden
+        >
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Além das páginas</span>
+                <h2>Contexto histórico</h2>
+            </div>
+
+            <div class="obra-conteudo-texto">
+                <p id="obra-contexto"></p>
+            </div>
+        </section>
+
+
+        <!-- MOVIMENTO LITERÁRIO -->
+        <section
+            class="container secao obra-conteudo-extra"
+            id="secao-movimento"
+            hidden
+        >
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Características literárias</span>
+                <h2>Movimento literário</h2>
+            </div>
+
+            <div class="obra-conteudo-texto">
+                <h3 id="obra-movimento-titulo"></h3>
+                <p id="obra-movimento"></p>
+            </div>
+        </section>
+
+
+        <!-- TEMAS ABORDADOS -->
+        <section
+            class="container secao obra-conteudo-extra"
+            id="secao-temas"
+            hidden
+        >
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Ideias presentes na narrativa</span>
+                <h2>Temas abordados</h2>
+            </div>
+
+            <div class="obra-conteudo-texto">
+                <p id="obra-temas-descricao"></p>
+                <div class="obra-detalhe-temas" id="obra-temas"></div>
+            </div>
+        </section>
+
+
+        <!-- IMPORTÂNCIA CULTURAL -->
+        <section
+            class="container secao obra-conteudo-extra"
+            id="secao-importancia"
+            hidden
+        >
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Literatura e sociedade</span>
+                <h2>Importância cultural</h2>
+            </div>
+
+            <div class="obra-conteudo-texto">
+                <p id="obra-importancia"></p>
+            </div>
+        </section>
+
+
+        <!-- ANÁLISE LITERÁRIA -->
+        <section
+            class="container secao obra-conteudo-extra"
+            id="secao-analise"
+            hidden
+        >
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Um olhar mais atento</span>
+                <h2>Análise literária</h2>
+            </div>
+
+            <div class="obra-conteudo-texto">
+                <p id="obra-analise"></p>
+            </div>
+        </section>
+
+
+        <!-- CURIOSIDADES -->
+        <section
+            class="container secao obra-conteudo-extra"
+            id="secao-curiosidades"
+            hidden
+        >
+            <div class="secao-cabecalho">
+                <span class="sobretitulo">Você sabia?</span>
+                <h2>Curiosidades sobre a obra</h2>
+            </div>
+
+            <ul class="obra-lista-curiosidades" id="obra-curiosidades"></ul>
+        </section>
+
+
+        <!-- OBRAS RELACIONADAS -->
+        <section class="container secao secao-obras-relacionadas">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="sobretitulo">Continue explorando</span>
+                    <h2>Você também pode gostar</h2>
+                </div>
+
+                <a href="obras.html" class="link-ver-todos">
+                    Ver todas as obras →
+                </a>
+            </div>
+
+            <div class="obras-grid" id="obras-relacionadas"></div>
+
+        </section>
+
+
+        <!-- OBRA NÃO ENCONTRADA -->
+        <section
+            class="container secao obra-nao-encontrada"
+            id="obra-nao-encontrada"
+            hidden
+        >
+            <h1>Obra não encontrada</h1>
+
+            <p>
+                Não conseguimos encontrar esse livro.
+                Confira o endereço ou volte ao catálogo.
+            </p>
+
+            <a href="obras.html" class="botao botao-principal">
+                Explorar obras
+            </a>
+        </section>
+
+
+        <!-- CHAMADA PARA A ESTANTE -->
+        <section class="container secao">
+            <div class="obra-cta-estante">
+                <div>
+                    <span class="sobretitulo">Sua jornada literária</span>
+                    <h2>Organize suas leituras</h2>
+                    <p>
+                        Reúna seus livros, acompanhe suas leituras
+                        e descubra novas histórias.
+                    </p>
+                </div>
+
+                <a href="estante.html" class="botao botao-principal">
+                    Ir para minha estante
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>Literatura, cultura e memória em um só lugar.</p>
+            </div>
+
+            <div class="rodape-links">
+
+                <div>
+                    <h3>Descubra</h3>
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura & Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+                </div>
+
+                <div>
+                    <h3>Sua jornada</h3>
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="container rodape-final">
+            <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+            <p>Histórias, culturas e memórias que nos conectam.</p>
+        </div>
+    </footer>
+<script src="../js/easter-eggs.js"></script>
+</body>
+</html>

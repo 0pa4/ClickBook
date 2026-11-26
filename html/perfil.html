@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Conheça e personalize seu perfil no ClickBook."
+    >
+
+    <title>Meu Perfil | ClickBook</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/perfil.css">
+<link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/perfil.js" defer></script>
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo" aria-label="ClickBook - Início">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+<nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+    <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+</nav>
+            <div class="cabecalho-acoes">
+                <a href="estante.html" class="botao-estante">
+                    Minha estante
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    aria-label="Abrir menu"
+                    aria-controls="navegacao-mobile"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+        </div>
+
+       <nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+</nav>
+    </header>
+
+
+    <main class="pagina-perfil">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="perfil-hero secao">
+            <div class="container">
+
+                <span class="sobretitulo">Seu espaço no ClickBook</span>
+
+                <h1>Seu universo de leitura.</h1>
+
+                <p>
+                    Personalize seu perfil, acompanhe sua jornada
+                    literária e veja como seus hábitos de leitura evoluem.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- PERFIL DO LEITOR -->
+        <section class="perfil-principal secao">
+            <div class="container">
+
+                <article class="perfil-cartao">
+
+                    <div class="perfil-capa" id="perfil-capa">
+                        <span>Meu universo literário</span>
+                    </div>
+
+                    <div class="perfil-identidade">
+
+                        <div class="perfil-avatar-area">
+
+                            <div
+                                class="perfil-avatar"
+                                id="perfil-avatar"
+                                aria-label="Avatar do leitor"
+                            >
+                                <span id="perfil-iniciais">CB</span>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="botao botao-secundario"
+                                id="alterar-avatar"
+                            >
+                                Alterar avatar
+                            </button>
+
+                        </div>
+
+                        <div class="perfil-dados">
+
+                            <span class="sobretitulo">Leitor do ClickBook</span>
+
+                            <h2 id="perfil-nome">Meu perfil</h2>
+
+                            <p id="perfil-biografia">
+                                Este é o seu espaço para contar um pouco
+                                sobre você e sua relação com a literatura.
+                            </p>
+
+                            <span class="perfil-data">
+                                Leitor desde
+                                <strong id="perfil-data-cadastro">
+                                    hoje
+                                </strong>
+                            </span>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="botao botao-principal"
+                            id="editar-perfil"
+                        >
+                            Editar perfil
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- FORMULÁRIO DE EDIÇÃO -->
+        <section
+            class="perfil-edicao secao"
+            id="perfil-formulario-container"
+            hidden
+        >
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <span class="sobretitulo">Personalização</span>
+                    <h2>Edite suas informações</h2>
+                </div>
+
+                <form id="formulario-perfil">
+
+                    <div class="campo-perfil">
+                        <label for="editar-nome">Nome de exibição</label>
+                        <input
+                            type="text"
+                            id="editar-nome"
+                            name="nome"
+                            maxlength="50"
+                            placeholder="Como quer ser chamado?"
+                        >
+                    </div>
+
+                    <div class="campo-perfil">
+                        <label for="editar-biografia">Sobre você</label>
+                        <textarea
+                            id="editar-biografia"
+                            name="biografia"
+                            maxlength="300"
+                            rows="4"
+                            placeholder="Conte um pouco sobre você e seus gostos literários."
+                        ></textarea>
+                    </div>
+
+                    <div class="campo-perfil">
+                        <label for="editar-frase">Frase do perfil</label>
+                        <input
+                            type="text"
+                            id="editar-frase"
+                            name="frase"
+                            maxlength="120"
+                            placeholder="Uma frase que representa você."
+                        >
+                    </div>
+
+                    <div class="perfil-formulario-acoes">
+
+                        <button
+                            type="submit"
+                            class="botao botao-principal"
+                        >
+                            Salvar alterações
+                        </button>
+
+                        <button
+                            type="button"
+                            class="botao botao-secundario"
+                            id="cancelar-edicao"
+                        >
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                    <p id="mensagem-perfil" role="status" hidden></p>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- ESTATÍSTICAS -->
+        <section class="perfil-estatisticas secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <span class="sobretitulo">Sua jornada</span>
+                    <h2>Meu histórico de leitura</h2>
+
+                    <p>
+                        Acompanhe seus livros e suas descobertas literárias.
+                    </p>
+                </div>
+
+                <div class="perfil-estatisticas-grid">
+
+                    <article class="estatistica-card">
+                        <span class="estatistica-icone" aria-hidden="true">
+                            📚
+                        </span>
+                        <strong id="perfil-total-livros">0</strong>
+                        <span>Livros na estante</span>
+                    </article>
+
+                    <article class="estatistica-card">
+                        <span class="estatistica-icone" aria-hidden="true">
+                            📖
+                        </span>
+                        <strong id="perfil-total-lidos">0</strong>
+                        <span>Livros concluídos</span>
+                    </article>
+
+                    <article class="estatistica-card">
+                        <span class="estatistica-icone" aria-hidden="true">
+                            ⭐
+                        </span>
+                        <strong id="perfil-total-favoritos">0</strong>
+                        <span>Livros favoritos</span>
+                    </article>
+
+                    <article class="estatistica-card">
+                        <span class="estatistica-icone" aria-hidden="true">
+                            🏆
+                        </span>
+                        <strong id="perfil-total-conquistas">0</strong>
+                        <span>Conquistas desbloqueadas</span>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PERFIL LITERÁRIO DO BOOKMATCH -->
+        <section class="perfil-literario secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <span class="sobretitulo">BookMatch</span>
+                    <h2>Minha personalidade literária</h2>
+                </div>
+
+                <article class="perfil-literario-cartao" id="perfil-bookmatch">
+
+                    <div
+                        class="perfil-literario-icone"
+                        aria-hidden="true"
+                    >
+                        ✦
+                    </div>
+
+                    <div class="perfil-literario-conteudo">
+
+                        <h3 id="perfil-bookmatch-titulo">
+                            Descubra seu perfil literário
+                        </h3>
+
+                        <p id="perfil-bookmatch-descricao">
+                            Faça o quiz BookMatch e descubra quais estilos
+                            de leitura mais combinam com você.
+                        </p>
+
+                        <a
+                            href="bookmatch.html"
+                            class="botao botao-principal"
+                            id="perfil-bookmatch-link"
+                        >
+                            Fazer o BookMatch
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- LIVROS RECENTES -->
+        <section class="perfil-leituras secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <span class="sobretitulo">Últimas descobertas</span>
+                    <h2>Meus livros recentes</h2>
+
+                    <p>
+                        Continue de onde parou ou escolha sua próxima leitura.
+                    </p>
+                </div>
+
+                <div
+                    class="obras-grid perfil-obras-grid"
+                    id="perfil-livros-recentes"
+                >
+                </div>
+
+                <div
+                    class="perfil-sem-livros"
+                    id="perfil-sem-livros"
+                >
+                    <h3>Sua jornada começa com uma história.</h3>
+
+                    <p>
+                        Adicione livros à sua estante para acompanhar
+                        suas leituras por aqui.
+                    </p>
+
+                    <a href="obras.html" class="botao botao-principal">
+                        Descobrir livros
+                    </a>
+                </div>
+
+                <div class="perfil-ver-estante">
+                    <a href="estante.html" class="botao botao-secundario">
+                        Ver minha estante completa
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CONQUISTAS RECENTES -->
+        <section class="perfil-conquistas secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <span class="sobretitulo">Cada passo importa</span>
+                    <h2>Minhas conquistas</h2>
+
+                    <p>
+                        Celebre suas metas, leituras concluídas e descobertas.
+                    </p>
+                </div>
+
+                <div
+                    class="perfil-conquistas-grid"
+                    id="perfil-conquistas-recentes"
+                >
+                </div>
+
+                <div
+                    class="perfil-sem-conquistas"
+                    id="perfil-sem-conquistas"
+                >
+                    <p>
+                        Suas conquistas aparecerão aqui conforme você
+                        explorar o ClickBook.
+                    </p>
+                </div>
+
+                <a
+                    href="conquistas.html"
+                    class="botao botao-secundario"
+                >
+                    Ver todas as conquistas
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>Literatura, cultura e memória em um só lugar.</p>
+            </div>
+
+            <div class="rodape-links">
+
+                <div>
+                    <h3>Descubra</h3>
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura &amp; Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+                </div>
+
+                <div>
+                    <h3>Sua jornada</h3>
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="container rodape-final">
+            <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+            <p>Histórias, culturas e memórias que nos conectam.</p>
+        </div>
+    </footer>
+<script src="../js/easter-eggs.js"></script>
+</body>
+</html>

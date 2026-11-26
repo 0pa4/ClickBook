@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Estante | ClickBook</title>
+
+    <meta
+        name="description"
+        content="Organize suas leituras e acompanhe sua jornada literária no ClickBook."
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/estante.css">
+<link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/estante.js" defer></script>
+    <script src="../js/animacoes.js" defer></script>
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+            <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+<nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+    <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+</nav>
+            <div class="cabecalho-acoes">
+                <a href="estante.html" class="botao-estante" aria-current="page">
+                    Minha estante
+                </a>
+
+                <button
+                    type="button"
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="navegacao-mobile"
+                >
+                    ☰
+                </button>
+            </div>
+
+        </div>
+
+       <nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+</nav>
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO DA ESTANTE -->
+        <section class="container secao estante-hero">
+
+            <div class="estante-hero-conteudo">
+                <span class="sobretitulo">Seu espaço literário</span>
+
+                <h1>Minha <span>estante</span></h1>
+
+                <p>
+                    Cada livro guarda uma história.
+                    Organize suas leituras e acompanhe sua jornada literária.
+                </p>
+
+                <a href="obras.html" class="botao botao-principal">
+                    + Adicionar livros
+                </a>
+            </div>
+
+            <div class="estante-hero-ilustracao" aria-hidden="true">
+                <div class="estante-livro livro-um"></div>
+                <div class="estante-livro livro-dois"></div>
+                <div class="estante-livro livro-tres"></div>
+                <div class="estante-prateleira"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ESTATÍSTICAS -->
+        <section class="container estante-estatisticas">
+
+            <article class="estatistica-card">
+                <span class="estatistica-icone">📚</span>
+                <div>
+                    <p class="estatistica-valor" id="total-livros">0</p>
+                    <p class="estatistica-label">Livros na estante</p>
+                </div>
+            </article>
+
+            <article class="estatistica-card">
+                <span class="estatistica-icone">📖</span>
+                <div>
+                    <p class="estatistica-valor" id="total-lendo">0</p>
+                    <p class="estatistica-label">Estou lendo</p>
+                </div>
+            </article>
+
+            <article class="estatistica-card">
+                <span class="estatistica-icone">✓</span>
+                <div>
+                    <p class="estatistica-valor" id="total-lidos">0</p>
+                    <p class="estatistica-label">Livros concluídos</p>
+                </div>
+            </article>
+
+            <article class="estatistica-card">
+                <span class="estatistica-icone">♡</span>
+                <div>
+                    <p class="estatistica-valor" id="total-favoritos">0</p>
+                    <p class="estatistica-label">Favoritos</p>
+                </div>
+            </article>
+
+        </section>
+        <!-- PERFIL LITERÁRIO -->
+        <section class="container secao estante-perfil-literario">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="sobretitulo">Sua personalidade leitora</span>
+                    <h2>Meu perfil literário</h2>
+                    <p>
+                        Descubra o que suas escolhas revelam sobre sua
+                        maneira de enxergar as histórias.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                id="perfil-literario-conteudo"
+                aria-live="polite"
+            >
+                <p>Carregando seu perfil literário...</p>
+            </div>
+
+        </section>
+
+        <!-- FERRAMENTAS DA ESTANTE -->
+        <section class="container secao estante-conteudo">
+
+            <div class="secao-cabecalho">
+                <div>
+                    <span class="sobretitulo">Sua coleção</span>
+                    <h2>Meus livros</h2>
+                </div>
+            </div>
+
+            <div class="estante-ferramentas">
+
+                <div class="estante-pesquisa">
+                    <label for="pesquisa-estante">Pesquisar na estante</label>
+
+                    <div class="campo-pesquisa">
+                        <span aria-hidden="true">⌕</span>
+
+                        <input
+                            type="search"
+                            id="pesquisa-estante"
+                            placeholder="Buscar por título ou autor..."
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+
+                <div class="estante-filtro">
+                    <label for="filtro-estante">Ordenar por</label>
+
+                    <select id="filtro-estante">
+                        <option value="titulo">Título (A–Z)</option>
+                        <option value="titulo-desc">Título (Z–A)</option>
+                        <option value="autor">Autor (A–Z)</option>
+                        <option value="adicionados">Adicionados recentemente</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- ABAS DE CATEGORIAS -->
+            <div
+                class="estante-abas"
+                role="tablist"
+                aria-label="Categorias da estante"
+            >
+                <button
+                    type="button"
+                    class="estante-aba ativa"
+                    id="aba-todos"
+                    data-categoria="todos"
+                    role="tab"
+                    aria-selected="true"
+                >
+                    Todos os livros
+                    <span id="contador-todos">0</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="estante-aba"
+                    id="aba-quero-ler"
+                    data-categoria="quero-ler"
+                    role="tab"
+                    aria-selected="false"
+                >
+                    Quero ler
+                    <span id="contador-quero-ler">0</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="estante-aba"
+                    id="aba-lendo"
+                    data-categoria="lendo"
+                    role="tab"
+                    aria-selected="false"
+                >
+                    Estou lendo
+                    <span id="contador-lendo">0</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="estante-aba"
+                    id="aba-ja-li"
+                    data-categoria="ja-li"
+                    role="tab"
+                    aria-selected="false"
+                >
+                    Já li
+                    <span id="contador-ja-li">0</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="estante-aba"
+                    id="aba-favoritos"
+                    data-categoria="favoritos"
+                    role="tab"
+                    aria-selected="false"
+                >
+                    ♡ Favoritos
+                    <span id="contador-favoritos">0</span>
+                </button>
+            </div>
+
+
+            <!-- MENSAGEM DE RESULTADOS -->
+            <div class="estante-resumo">
+                <p id="resumo-estante">Seus livros aparecerão aqui.</p>
+            </div>
+
+
+            <!-- LIVROS INSERIDOS PELO JAVASCRIPT -->
+            <div class="obras-grid estante-grid" id="lista-estante">
+                <!-- Os livros da estante serão carregados aqui. -->
+            </div>
+
+
+            <!-- ESTANTE VAZIA -->
+            <div class="estante-vazia" id="estante-vazia" hidden>
+
+                <div class="estante-vazia-icone" aria-hidden="true">
+                    📚
+                </div>
+
+                <h3 id="estante-vazia-titulo">Sua estante está vazia</h3>
+
+                <p id="estante-vazia-texto">
+                    Explore o catálogo e adicione os livros que deseja ler.
+                </p>
+
+                <a href="obras.html" class="botao botao-principal">
+                    Explorar obras
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- META DE LEITURA -->
+        <section class="container secao secao-meta-leitura">
+
+            <div class="meta-leitura-card">
+
+                <div class="meta-leitura-conteudo">
+                    <span class="sobretitulo">Desafio pessoal</span>
+
+                    <h2>Minha meta de leitura</h2>
+
+                    <p>
+                        Defina quantos livros você deseja ler e acompanhe
+                        seu progresso ao longo do ano.
+                    </p>
+
+                    <div class="meta-leitura-progresso">
+                        <div class="meta-leitura-texto">
+                            <span>Progresso anual</span>
+
+                            <span id="texto-meta">0 de 12 livros</span>
+                        </div>
+
+                        <div
+                            class="barra-progresso"
+                            id="barra-progresso"
+                            role="progressbar"
+                            aria-label="Progresso da meta de leitura"
+                            aria-valuemin="0"
+                            aria-valuemax="12"
+                            aria-valuenow="0"
+                        >
+                            <div
+                                class="barra-progresso-preenchimento"
+                                id="progresso-meta"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="meta-leitura-configuracao">
+                        <label for="meta-anual">Minha meta de livros:</label>
+
+                        <input
+                            type="number"
+                            id="meta-anual"
+                            min="1"
+                            max="500"
+                            value="12"
+                        >
+
+                        <button
+                            type="button"
+                            class="botao botao-secundario"
+                            id="salvar-meta"
+                        >
+                            Salvar meta
+                        </button>
+                    </div>
+                </div>
+
+                <div class="meta-leitura-ilustracao" aria-hidden="true">
+                    <span>📖</span>
+                    <span>✨</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DESCOBRIR MAIS -->
+        <section class="container secao estante-descobrir">
+
+            <div>
+                <span class="sobretitulo">Sempre existe uma nova história</span>
+                <h2>Que tal descobrir seu próximo livro?</h2>
+                <p>
+                    Explore diferentes autores, culturas e gêneros literários.
+                </p>
+            </div>
+
+            <div class="estante-descobrir-acoes">
+                <a href="obras.html" class="botao botao-principal">
+                    Explorar obras
+                </a>
+
+                <a href="bookmatch.html" class="botao botao-secundario">
+                    Encontrar leitores
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>Literatura, cultura e memória em um só lugar.</p>
+            </div>
+
+            <div class="rodape-links">
+
+                <div>
+                    <h3>Descubra</h3>
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura & Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+                </div>
+
+                <div>
+                    <h3>Sua jornada</h3>
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="container rodape-final">
+            <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+            <p>Histórias, culturas e memórias que nos conectam.</p>
+        </div>
+    </footer>
+ <script src="../js/easter-eggs.js"></script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="ClickBook — descubra livros, conheça escritores e explore a literatura, a cultura e a memória brasileira.">
+
+    <title>ClickBook | Literatura, Cultura e Memória</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/easter-eggs.css">
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/main.js" defer></script>
+        <link rel="shortcut icon" href="../imgs/FAVICON.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a href="index.html" class="logo" aria-label="ClickBook - Página inicial">
+                <span class="logo-icone">C</span>
+                <span>Click<span class="logo-destaque">Book</span></span>
+            </a>
+
+<nav class="navegacao" aria-label="Navegação principal">
+    <a href="index.html" class="nav-link ativo">Início</a>
+    <a href="obras.html" class="nav-link">Obras</a>
+    <a href="escritores.html" class="nav-link">Escritores</a>
+    <a href="cultura.html" class="nav-link">Cultura & Memória</a>
+    <a href="engrama.html" class="nav-link">Engrama</a>
+    <a href="bookmatch.html" class="nav-link">BookMatch</a>
+    <a href="video.html" class="nav-link">Vídeos</a>
+
+</nav>
+            <div class="cabecalho-acoes">
+                <a href="estante.html" class="botao-estante">
+                    Minha estante
+                </a>
+
+                <button
+                    class="menu-mobile"
+                    id="menu-mobile"
+                    type="button"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="navegacao-mobile"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+        </div>
+
+        <nav
+    class="navegacao-mobile"
+    id="navegacao-mobile"
+    aria-label="Navegação para celular"
+    hidden
+>
+    <a href="index.html">Início</a>
+    <a href="obras.html">Obras</a>
+    <a href="escritores.html">Escritores</a>
+    <a href="cultura.html">Cultura & Memória</a>
+    <a href="engrama.html">Engrama</a>
+    <a href="estante.html">Minha estante</a>
+    <a href="bookmatch.html">BookMatch</a>
+    <a href="perfil.html">Meu perfil</a>
+    <a href="video.html">Vídeos</a>
+</nav>
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="hero">
+            <div class="container hero-conteudo">
+
+                <div class="hero-texto">
+                    <span class="etiqueta">
+                        LITERATURA • CULTURA • IDENTIDADE
+                    </span>
+
+                    <h1>
+                    Histórias que
+                   <span>conectam</span>
+                        pessoas e culturas.
+                    </h1>
+
+                    <p>
+                        Descubra obras, conheça escritores e explore
+                        as histórias que ajudam a construir a nossa
+                        identidade. A literatura vai muito além das páginas.
+                    </p>
+
+                    <div class="hero-acoes">
+                        <a href="obras.html" class="botao botao-principal">
+                            Explorar obras
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="cultura.html" class="botao botao-secundario">
+                            Conhecer nossa cultura
+                        </a>
+                    </div>
+
+                    <div class="hero-mensagem">
+                        <span class="hero-ponto"></span>
+                        <span>Uma comunidade feita de histórias e descobertas.</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Ilustração literária">
+                    <div class="hero-circulo circulo-externo"></div>
+                    <div class="hero-circulo circulo-interno"></div>
+
+                    <div class="hero-livro livro-fundo">
+                        <span>MEMÓRIAS</span>
+                    </div>
+
+                    <div class="hero-livro livro-frente">
+                        <span class="livro-simbolo">✳</span>
+                        <span class="livro-titulo">Histórias<br>do Brasil</span>
+                        <span class="livro-legenda">VOZES • CULTURAS • SABERES</span>
+                    </div>
+
+                    <div class="hero-selo selo-superior">
+                        <span>✦</span>
+                        <span>Descubra</span>
+                    </div>
+
+                   <button
+                        class="hero-selo selo-inferior"
+                        id="btn-compartilhar"
+                        type="button"
+                        aria-label="Compartilhar ClickBook"
+                        >
+                        <span>◈</span>
+                        <span>Compartilhe</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+<!-- EASTER EGG: MENSAGEM ESCONDIDA -->
+<div class="mensagem-secreta-area">
+    <button
+        type="button"
+        class="mensagem-secreta"
+        data-easter-egg="mensagem"
+        data-easter-mensagem="Se você chegou até aqui, é porque aprendeu a olhar além das palavras. O ClickBook não é feito apenas de livros, páginas e histórias. Ele também é feito das pessoas que acreditam que a cultura merece ser lembrada, compartilhada e preservada. Obrigado por fazer parte dessa história. 📖"
+        aria-label="Ler mensagem secreta"
+        title="Uma mensagem parece estar sendo escrita..."
+    >
+        <span class="mensagem-secreta-texto">psiu... tem alguém aí?</span>
+        <span class="mensagem-secreta-cursor" aria-hidden="true">|</span>
+    </button>
+</div>
+
+        <!-- ACESSOS PRINCIPAIS -->
+        <section class="atalhos secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <div>
+                        <span class="sobretitulo">EXPLORE O CLICKBOOK</span>
+                        <h2>O que você quer descobrir?</h2>
+                    </div>
+
+                    <p>
+                        Encontre seu próximo livro ou conheça novas
+                        histórias, pessoas e culturas.
+                    </p>
+                </div>
+
+                <div class="atalhos-grid">
+
+                    <a href="obras.html" class="atalho-card atalho-obras">
+                        <span class="atalho-icone" aria-hidden="true">▤</span>
+                        <div>
+                            <h3>Explorar obras</h3>
+                            <p>Descubra livros, gêneros e novas leituras.</p>
+                        </div>
+                        <span class="atalho-seta" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="escritores.html" class="atalho-card atalho-escritores">
+                        <span class="atalho-icone" aria-hidden="true">✍</span>
+                        <div>
+                            <h3>Conhecer escritores</h3>
+                            <p>Descubra autores e as histórias por trás de suas obras.</p>
+                        </div>
+                        <span class="atalho-seta" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="cultura.html" class="atalho-card atalho-cultura">
+                        <span class="atalho-icone" aria-hidden="true">✳</span>
+                        <div>
+                            <h3>Cultura & Memória</h3>
+                            <p>Explore tradições, saberes e memórias brasileiras.</p>
+                        </div>
+                        <span class="atalho-seta" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="bookmatch.html" class="atalho-card atalho-bookmatch">
+                        <span class="atalho-icone" aria-hidden="true">♡</span>
+                        <div>
+                            <h3>BookMatch</h3>
+                            <p>Encontre seus gostos literario.</p>
+                        </div>
+                        <span class="atalho-seta" aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- OBRAS EM DESTAQUE -->
+        <section class="obras-destaque secao">
+            <div class="container">
+
+                <div class="secao-cabecalho">
+                    <div>
+                        <span class="sobretitulo">DO NOSSO ACERVO</span>
+                        <h2>Histórias que merecem ser conhecidas.</h2>
+                    </div>
+
+                    <a href="obras.html" class="link-seta">
+                        Ver todas as obras <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="obras-grid" id="obras-destaque">
+
+                    <!-- Os livros serão carregados pelo JavaScript. -->
+                    <p class="mensagem-carregamento">
+                        Preparando suas próximas descobertas...
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CULTURA E MEMÓRIA -->
+        <section class="cultura-destaque secao">
+            <div class="container cultura-conteudo">
+
+                <div class="cultura-ilustracao" aria-hidden="true">
+                    <div class="cultura-forma forma-grande"></div>
+                    <div class="cultura-forma forma-pequena"></div>
+
+                    <div class="cultura-frase">
+                        <span>MEMÓRIA</span>
+                        <span>CULTURA</span>
+                        <span>IDENTIDADE</span>
+                    </div>
+
+                <span
+                    class="cultura-estrela estrela-um"
+                    data-easter-cliques="cantinho"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Detalhe decorativo"
+                    title="✳"
+                >✳</span>                   <span
+                    class="cultura-estrela estrela-dois"
+                    data-easter-egg="simbolos"
+                    title="Será que isso significa alguma coisa?">✦</span>
+                </div>
+
+                <div class="cultura-texto">
+                    <span class="sobretitulo">NOSSAS RAÍZES, NOSSAS HISTÓRIAS</span>
+
+                    <h2>
+                        Toda cultura tem uma história.
+                        <span>Toda história merece ser lembrada.</span>
+                    </h2>
+
+                    <p>
+                        Dos conhecimentos dos povos indígenas às
+                        manifestações da cultura popular, o Brasil é
+                        formado por muitas vozes, tradições e experiências.
+                    </p>
+
+                    <p>
+                        O ClickBook valoriza essas histórias e incentiva
+                        o reconhecimento de patrimônios, autores e
+                        comunidades que fazem parte da nossa memória.
+                    </p>
+
+                    <a href="cultura.html" class="botao botao-principal">
+                        Explorar cultura e memória
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ESTANTE -->
+ 
+<!-- ESTANTE -->
+<section class="estante-destaque secao">
+    <div class="container estante-conteudo">
+
+        <div class="estante-texto">
+            <span class="sobretitulo">SUA JORNADA LITERÁRIA</span>
+
+            <h2>
+                Cada leitura faz parte da sua história.
+            </h2>
+
+            <p>
+                Organize os livros que você quer ler, os que
+                está lendo e aqueles que já marcaram sua trajetória.
+            </p>
+
+            <a href="estante.html" class="botao botao-principal">
+                Acessar minha estante
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <div class="estante-lista">
+
+            <div class="estante-item">
+                <span class="estante-numero">01</span>
+                <div>
+                    <h3>Quero ler</h3>
+                    <p>Livros para suas próximas descobertas.</p>
+                </div>
+                <span aria-hidden="true">＋</span>
+            </div>
+
+            <div class="estante-item">
+                <span class="estante-numero">02</span>
+                <div>
+                    <h3>Lendo</h3>
+                    <p>As histórias que acompanham seu momento.</p>
+                </div>
+                <span aria-hidden="true">↗</span>
+            </div>
+
+            <div class="estante-item">
+                <span class="estante-numero">03</span>
+                <div>
+                    <h3>Já li</h3>
+                    <p>Leituras que agora fazem parte de você.</p>
+                </div>
+                <span aria-hidden="true">✓</span>
+            </div>
+
+        </div>
+
+        <!-- EASTER EGG: MASCOTE PERDIDO -->
+        <button
+            type="button"
+            class="mascote-perdido"
+            data-easter-egg="mascote"
+            data-easter-mensagem="MIAU! Você encontrou o guardião peludo do ClickBook! 🐈 Dizem que ele aparece apenas para quem observa cada cantinho da biblioteca. Ele adora livros, cochilos e leitores curiosos. Agora você faz parte dos seus humanos favoritos!"
+            aria-label="Encontrar o mascote escondido"
+            title="Tem alguém escondido entre os livros..."
+        >
+            <span aria-hidden="true">🐈</span>
+        </button>
+
+    </div>
+</section>
+
+
+        <!-- CHAMADA FINAL -->
+        <section class="chamada-final">
+            <div class="container chamada-conteudo">
+                <span class="sobretitulo">O PRÓXIMO CAPÍTULO COMEÇA AQUI</span>
+
+                <h2>
+                    Existem histórias esperando
+                    para encontrar você.
+                </h2>
+
+                <p>
+                    Explore o acervo, conheça novas perspectivas
+                    e descubra o poder das palavras.
+                </p>
+
+                <a href="obras.html" class="botao botao-claro">
+                    Encontrar uma história <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html" class="logo">
+                    <span class="logo-icone">C</span>
+                    <span>Click<span class="logo-destaque">Book</span></span>
+                </a>
+
+                <p>
+                    Literatura, cultura e memória em um só lugar.
+                </p>
+            </div>
+
+            <div class="rodape-links">
+                <div>
+                    <h3>Descubra</h3>
+                    <a href="obras.html">Obras</a>
+                    <a href="escritores.html">Escritores</a>
+                    <a href="cultura.html">Cultura & Memória</a>
+                    <a href="engrama.html">Clube do Livro Engrama</a>
+                </div>
+
+                <div>
+                    <h3>Sua jornada</h3>
+                    <a href="estante.html">Minha estante</a>
+                    <a href="bookmatch.html">BookMatch</a>
+                    <a href="perfil.html">Meu perfil</a>
+                    <a href="conquistas.html">Conquistas</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="container rodape-final">
+    <p>© <span id="ano-atual">2026</span> ClickBook.</p>
+
+    <p class="rodape-mensagem">
+        Histórias, culturas e memórias que nos conectam.
+
+        <a
+            href="guardioes.html"
+            class="cb-link-secreto"
+            data-easter-egg="equipe"
+            aria-label="Descobrir os guardiões do ClickBook"
+            title="Uma história também tem seus autores..."
+        >✦</a>
+
+        <button
+            type="button"
+            id="btn-mini-furacao"
+            class="btn-mini-furacao"
+            aria-label="Um pequeno detalhe misterioso"
+            title="?"
+        >🌪️</button>
+    </p>
+</div>
+    </footer>
+<script src="../js/easter-eggs.js"></script>
+</body>
+</html>

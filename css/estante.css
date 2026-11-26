@@ -1,0 +1,1300 @@
+
+/* ========================================
+   CLICKBOOK — ESTANTE PESSOAL
+   Visual renovado
+   Arquivo: css/estante.css
+   ======================================== */
+
+/* ========================================
+   1. APRESENTAÇÃO
+   ======================================== */
+
+.estante-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 0 60px;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(217, 155, 89, 0.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 5% 100%,
+            rgba(49, 91, 73, 0.07),
+            transparent 35%
+        ),
+        var(--fundo);
+}
+
+.estante-hero-conteudo {
+    position: relative;
+    z-index: 2;
+}
+
+.estante-hero h1 {
+    max-width: 720px;
+    margin: 13px 0 18px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+}
+
+.estante-hero h1 span {
+    color: var(--primaria);
+    font-style: italic;
+}
+
+.estante-hero p {
+    max-width: 590px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--texto-suave);
+}
+
+/* Ilustração decorativa */
+
+.estante-hero-ilustracao {
+    position: relative;
+}
+
+/* ========================================
+   2. ESTATÍSTICAS
+   ======================================== */
+
+.estante-estatisticas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 42px;
+}
+
+.estante-estatistica {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 23px;
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+    background: var(--superficie);
+    box-shadow: 0 4px 18px rgba(35, 69, 53, 0.035);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.estante-estatistica::after {
+    content: "";
+    position: absolute;
+    right: -25px;
+    bottom: -35px;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: rgba(49, 91, 73, 0.045);
+}
+
+.estante-estatistica:hover {
+    transform: translateY(-5px);
+    border-color: rgba(49, 91, 73, 0.25);
+    box-shadow: 0 12px 28px rgba(35, 69, 53, 0.09);
+}
+
+.estante-estatistica span {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-bottom: 12px;
+    color: var(--texto-suave);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.estante-estatistica strong {
+    position: relative;
+    z-index: 1;
+    display: block;
+    color: var(--primaria);
+    font-family: var(--fonte-titulo);
+    font-size: 35px;
+    line-height: 1.1;
+}
+
+/* ========================================
+   3. CONTEÚDO PRINCIPAL
+   ======================================== */
+
+.estante-principal {
+    padding: 65px 0 100px;
+}
+
+.estante-principal h2 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+.estante-cabecalho {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.estante-cabecalho p {
+    margin-top: 9px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   4. ABAS DE STATUS
+   ======================================== */
+
+.estante-abas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0 32px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.estante-aba {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 19px;
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+    background: var(--superficie);
+    color: var(--texto-suave);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.estante-aba:hover {
+    border-color: var(--primaria);
+    background: var(--primaria-clara);
+    color: var(--primaria);
+    transform: translateY(-2px);
+}
+
+.estante-aba.ativa,
+.estante-aba.ativo,
+.estante-aba[aria-selected="true"] {
+    border-color: var(--primaria);
+    background: var(--primaria);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(49, 91, 73, 0.16);
+}
+
+.estante-aba span {
+    min-width: 21px;
+    height: 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.12);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.estante-aba.ativa span,
+.estante-aba.ativo span,
+.estante-aba[aria-selected="true"] span {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* ========================================
+   5. BUSCA E ORDENAÇÃO
+   ======================================== */
+
+.estante-ferramentas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.estante-busca {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 440px;
+}
+
+.estante-busca input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px 12px 44px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    outline: none;
+    background: var(--superficie);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.estante-busca input::placeholder {
+    color: var(--texto-suave);
+    opacity: 0.8;
+}
+
+.estante-busca::before {
+    content: "⌕";
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    color: var(--primaria);
+    font-size: 24px;
+    line-height: 1;
+    transform: translateY(-55%);
+    pointer-events: none;
+}
+
+.estante-busca input:focus {
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px rgba(49, 91, 73, 0.09);
+}
+
+.estante-ordenacao {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.estante-ordenacao label {
+    color: var(--texto-suave);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.estante-ordenacao select {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 35px 10px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    outline: none;
+    background: var(--superficie);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.estante-ordenacao select:focus {
+    border-color: var(--primaria);
+}
+
+/* ========================================
+   6. GRADE DE LIVROS
+   ======================================== */
+
+.estante-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 26px;
+    width: 100%;
+}
+
+.estante-grid .estante-livro,
+.estante-grid .estante-card {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ========================================
+   7. CARDS — ESTRUTURA ANTIGA
+   ======================================== */
+
+.estante-livro {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 17px;
+    background: var(--superficie);
+    box-shadow: 0 4px 16px rgba(35, 69, 53, 0.045);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.estante-livro:hover {
+    transform: translateY(-5px);
+    border-color: rgba(49, 91, 73, 0.25);
+    box-shadow: 0 13px 28px rgba(35, 69, 53, 0.11);
+}
+
+.estante-livro-capa {
+    position: relative;
+    min-height: 225px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 20px;
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 255, 255, 0.8),
+            transparent 65%
+        ),
+        var(--primaria-clara);
+}
+
+.estante-livro-capa img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    filter: drop-shadow(5px 9px 8px rgba(25, 39, 29, 0.15));
+    transition: transform 0.3s ease;
+}
+
+.estante-livro:hover .estante-livro-capa img {
+    transform: scale(1.045);
+}
+
+.estante-status {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    max-width: calc(100% - 26px);
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--primaria-escura);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.estante-status.lendo {
+    background: #f5e7d4;
+    color: #80501f;
+}
+
+.estante-status.lido {
+    background: #e3ece5;
+    color: #234535;
+}
+
+.estante-livro-info {
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.estante-livro-info h3 {
+    margin-bottom: 8px;
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.estante-livro-autor {
+    margin-bottom: 15px;
+    color: var(--texto-suave);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.estante-livro-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 13px;
+}
+
+.estante-livro-acoes button,
+.estante-livro-acoes a {
+    flex: 1 1 auto;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 11px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background: var(--superficie);
+    color: var(--primaria);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.estante-livro-acoes button:hover,
+.estante-livro-acoes a:hover {
+    border-color: var(--primaria);
+    background: var(--primaria-clara);
+}
+
+/* ========================================
+   8. CARDS — ESTRUTURA NOVA
+   ======================================== */
+
+.estante-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    background: var(--superficie);
+    box-shadow: 0 4px 16px rgba(35, 69, 53, 0.045);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.estante-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(49, 91, 73, 0.25);
+    box-shadow: 0 13px 28px rgba(35, 69, 53, 0.11);
+}
+
+/* Capa */
+
+.estante-card-capa {
+    position: relative;
+    height: 245px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 20px;
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255, 255, 255, 0.75),
+            transparent 65%
+        ),
+        var(--superficie-suave);
+}
+
+.estante-capa-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(5px 8px 8px rgba(25, 39, 29, 0.13));
+    transition: transform 0.3s ease;
+}
+
+.estante-card:hover .estante-capa-imagem {
+    transform: scale(1.045);
+}
+
+.estante-capa-sem-imagem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--primaria);
+    text-align: center;
+}
+
+.estante-capa-sem-imagem span {
+    font-size: 34px;
+}
+
+.estante-capa-sem-imagem p {
+    font-family: var(--fonte-titulo);
+    font-size: 15px;
+}
+
+/* Conteúdo */
+
+.estante-card-conteudo {
+    min-height: 205px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 21px;
+}
+
+.estante-card-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.estante-card-status,
+.estante-card-favorito {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: #e3ece5;
+    color: #234535;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.estante-card-status.lendo {
+    background: #f5e7d4;
+    color: #80501f;
+}
+
+.estante-card-status.quero-ler {
+    background: #e8e9f0;
+    color: #555b79;
+}
+
+.estante-card-favorito {
+    background: #f8e5e3;
+    color: #a34c46;
+}
+
+.estante-card-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 19px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.estante-card-titulo a {
+    color: var(--texto);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.estante-card-titulo a:hover {
+    color: var(--primaria);
+}
+
+.estante-card-autor {
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   9. CONTROLES DOS LIVROS
+   ======================================== */
+
+.estante-label-status {
+    margin-top: 8px;
+    color: var(--texto-suave);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.estante-seletor-status {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    outline: none;
+    background: var(--superficie);
+    color: var(--primaria);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.estante-seletor-status:focus {
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px rgba(49, 91, 73, 0.09);
+}
+
+.estante-botao-remover {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 15px;
+    border: 1px solid #ead4d1;
+    border-radius: 10px;
+    background: #fff8f7;
+    color: #a34c46;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.estante-botao-remover:hover {
+    border-color: #d9aaa4;
+    background: #f8e5e3;
+}
+
+/* ========================================
+   10. ESTANTE VAZIA
+   ======================================== */
+
+.estante-vazia {
+    grid-column: 1 / -1;
+    padding: 65px 25px;
+    border: 1px dashed var(--borda);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at 50% 0,
+            rgba(217, 155, 89, 0.08),
+            transparent 55%
+        ),
+        var(--superficie);
+    text-align: center;
+}
+
+.estante-vazia-icone {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    border-radius: 23px;
+    background: var(--primaria-clara);
+    color: var(--primaria);
+    font-size: 32px;
+}
+
+.estante-vazia h3 {
+    margin-bottom: 11px;
+    font-family: var(--fonte-titulo);
+    font-size: 26px;
+}
+
+.estante-vazia p {
+    max-width: 440px;
+    margin: 0 auto 23px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   11. META DE LEITURA
+   ======================================== */
+
+.estante-meta {
+    position: relative;
+    overflow: hidden;
+    margin-top: 55px;
+    padding: 34px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(217, 155, 89, 0.15),
+            transparent 38%
+        ),
+        var(--superficie);
+    box-shadow: 0 5px 20px rgba(35, 69, 53, 0.045);
+}
+
+.estante-meta h2 {
+    margin-bottom: 11px;
+    font-family: var(--fonte-titulo);
+}
+
+.estante-meta p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.estante-progresso {
+    height: 11px;
+    overflow: hidden;
+    margin: 24px 0 14px;
+    border-radius: 20px;
+    background: var(--superficie-suave);
+}
+
+.estante-progresso-barra {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        var(--primaria),
+        #719477,
+        #d99b59
+    );
+    transition: width 0.5s ease;
+}
+
+.estante-meta-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.estante-meta-rodape strong {
+    color: var(--primaria);
+    font-size: 13px;
+}
+
+/* ========================================
+   12. PERFIL LITERÁRIO — BOOKMATCH
+   ======================================== */
+
+.estante-perfil-literario {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.estante-perfil-literario .secao-cabecalho {
+    margin-bottom: 28px;
+}
+
+.estante-perfil-literario .secao-cabecalho h2 {
+    margin-top: 8px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+.estante-perfil-literario .secao-cabecalho p {
+    max-width: 550px;
+    margin-top: 9px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Layout */
+
+.perfil-literario-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr);
+    gap: 22px;
+}
+
+/* Perfil principal */
+
+.perfil-literario-principal {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(217, 155, 89, 0.15),
+            transparent 38%
+        ),
+        var(--superficie);
+    box-shadow: 0 5px 20px rgba(35, 69, 53, 0.05);
+}
+
+/* Identidade */
+
+.perfil-literario-identidade {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    margin-bottom: 24px;
+}
+
+.perfil-literario-emoji {
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(49, 91, 73, 0.08);
+    border-radius: 24px;
+    background: var(--primaria-clara);
+    font-size: 39px;
+}
+
+.perfil-literario-sobretitulo {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--primaria);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.perfil-literario-identidade h3,
+.perfil-literario-secundario h3 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(21px, 2.5vw, 29px);
+    line-height: 1.3;
+}
+
+.perfil-literario-descricao {
+    margin-bottom: 25px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Grupos */
+
+.perfil-literario-grupo {
+    margin-top: 23px;
+}
+
+.perfil-literario-grupo h4 {
+    margin-bottom: 12px;
+    color: var(--texto);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.perfil-literario-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.perfil-literario-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+    background: var(--superficie-suave);
+    color: var(--primaria-escura);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Perfil secundário */
+
+.perfil-literario-secundario {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 29px;
+    border: 1px solid rgba(49, 91, 73, 0.12);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(255, 255, 255, 0.55),
+            transparent 55%
+        ),
+        var(--primaria-clara);
+}
+
+.perfil-literario-secundario-emoji {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    margin: 18px 0;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 31px;
+}
+
+.perfil-literario-secundario h3 {
+    margin-bottom: 13px;
+    font-size: 23px;
+}
+
+.perfil-literario-secundario p {
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.perfil-literario-secundario .perfil-literario-grupo {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+/* Rodapé */
+
+.perfil-literario-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.perfil-literario-rodape a {
+    color: var(--primaria);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.perfil-literario-rodape a:hover {
+    text-decoration: underline;
+}
+
+/* Convite para realizar o quiz */
+
+.perfil-literario-convite {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    padding: 34px;
+    border: 1px dashed var(--borda);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(217, 155, 89, 0.1),
+            transparent 40%
+        ),
+        var(--superficie);
+}
+
+.perfil-literario-convite-icone {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 25px;
+    background: var(--primaria-clara);
+    font-size: 39px;
+}
+
+.perfil-literario-convite-texto h3 {
+    margin: 8px 0;
+    font-family: var(--fonte-titulo);
+    font-size: 24px;
+}
+
+.perfil-literario-convite-texto p {
+    max-width: 550px;
+    margin-bottom: 18px;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   13. ESTADOS DE FOCO E ACESSIBILIDADE
+   ======================================== */
+
+.estante-aba:focus-visible,
+.estante-livro-acoes button:focus-visible,
+.estante-livro-acoes a:focus-visible,
+.estante-seletor-status:focus-visible,
+.estante-botao-remover:focus-visible,
+.estante-busca input:focus-visible,
+.estante-ordenacao select:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   14. RESPONSIVIDADE — TABLET
+   ======================================== */
+
+@media (max-width: 1000px) {
+    .estante-estatisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estante-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 21px;
+    }
+
+    .estante-livro-capa,
+    .estante-livro-capa img {
+        min-height: 195px;
+        height: 195px;
+    }
+
+    .estante-card-capa {
+        height: 220px;
+    }
+}
+
+@media (max-width: 850px) {
+    .perfil-literario-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-literario-secundario {
+        padding: 27px;
+    }
+}
+
+/* ========================================
+   15. RESPONSIVIDADE — CELULAR
+   ======================================== */
+
+@media (max-width: 700px) {
+    .estante-hero {
+        padding: 48px 0 40px;
+    }
+
+    .estante-hero h1 {
+        font-size: clamp(34px, 8vw, 45px);
+    }
+
+    .estante-estatisticas {
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .estante-estatistica {
+        padding: 19px;
+    }
+
+    .estante-estatistica strong {
+        font-size: 30px;
+    }
+
+    .estante-principal {
+        padding: 45px 0 70px;
+    }
+
+    .estante-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .estante-abas {
+        gap: 9px;
+    }
+
+    .estante-aba {
+        flex: 1 1 auto;
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .estante-ferramentas {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .estante-busca {
+        max-width: none;
+        flex-basis: auto;
+    }
+
+    .estante-ordenacao {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .estante-ordenacao select {
+        width: 100%;
+    }
+
+    .estante-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .estante-livro-capa,
+    .estante-livro-capa img {
+        min-height: 165px;
+        height: 165px;
+    }
+
+    .estante-livro-info {
+        min-height: 170px;
+        padding: 13px;
+    }
+
+    .estante-livro-info h3 {
+        font-size: 15px;
+    }
+
+    .estante-livro-acoes {
+        gap: 6px;
+    }
+
+    .estante-livro-acoes button,
+    .estante-livro-acoes a {
+        font-size: 9px;
+    }
+
+    .estante-card-capa {
+        height: 175px;
+        padding: 13px;
+    }
+
+    .estante-card-conteudo {
+        min-height: 190px;
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .estante-card-titulo {
+        font-size: 15px;
+    }
+
+    .estante-card-autor {
+        font-size: 11px;
+    }
+
+    .estante-meta {
+        margin-top: 38px;
+        padding: 23px;
+    }
+
+    .estante-perfil-literario {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .perfil-literario-principal,
+    .perfil-literario-secundario {
+        padding: 23px;
+    }
+
+    .perfil-literario-identidade {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .perfil-literario-emoji {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        font-size: 30px;
+    }
+
+    .perfil-literario-identidade h3 {
+        font-size: 21px;
+    }
+
+    .perfil-literario-convite {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .perfil-literario-rodape {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ========================================
+   16. CELULARES PEQUENOS
+   ======================================== */
+
+@media (max-width: 380px) {
+    .estante-estatisticas {
+        gap: 9px;
+    }
+
+    .estante-estatistica {
+        padding: 14px;
+    }
+
+    .estante-estatistica strong {
+        font-size: 25px;
+    }
+
+    .estante-estatistica span {
+        font-size: 10px;
+    }
+
+    .estante-abas {
+        gap: 7px;
+    }
+
+    .estante-aba {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .estante-grid {
+        gap: 9px;
+    }
+
+    .estante-livro-capa,
+    .estante-livro-capa img {
+        min-height: 140px;
+        height: 140px;
+    }
+
+    .estante-livro-info {
+        padding: 10px;
+    }
+
+    .estante-livro-info h3 {
+        font-size: 13px;
+    }
+
+    .estante-status {
+        top: 7px;
+        left: 7px;
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+
+    .estante-card-capa {
+        height: 145px;
+        padding: 10px;
+    }
+
+    .estante-card-conteudo {
+        padding: 10px;
+    }
+
+    .estante-card-titulo {
+        font-size: 13px;
+    }
+
+    .estante-card-status,
+    .estante-card-favorito {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .estante-livro-acoes button,
+    .estante-livro-acoes a {
+        font-size: 8px;
+    }
+}
+
+/* ========================================
+   17. MOVIMENTO REDUZIDO
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .estante-estatistica,
+    .estante-livro,
+    .estante-card,
+    .estante-livro-capa img,
+    .estante-capa-imagem,
+    .estante-progresso-barra,
+    .estante-aba {
+        transition: none;
+    }
+}
